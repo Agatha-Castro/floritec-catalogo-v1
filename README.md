@@ -1,6 +1,6 @@
 # Floritec — Catálogo de Peças
 
-Catálogo público de peças para celular. O site fica no **GitHub Pages** e os dados vêm de uma **Planilha Google**, lidos por um **Google Apps Script**.
+Catálogo público de peças para celular, em **https://catalogo.floritecpecas.com.br**. O site fica no **GitHub Pages** e os dados vêm de uma **Planilha Google**, lidos por um **Google Apps Script**.
 
 ```
 Planilha Google ──► Apps Script (apps-script/) ──► ?p=dados (JSON) ──► Site (index.html, GitHub Pages)
@@ -50,6 +50,7 @@ Marca | Tipo | Modelo | Preço | Ativo | Código
 
 - `API_DADOS` (no topo do script de `index.html`): URL da implantação do Apps Script + `?p=dados`
 - `URL_SITE` (em `CONFIG`): endereço do site; o link antigo do Apps Script redireciona para ele
+- Domínio: registro CNAME `catalogo` → `agatha-castro.github.io` na Hostinger (DNS de floritecpecas.com.br) e arquivo `CNAME` neste repositório
 - `TEMA_NATAL`: `true`/`false` liga ou desliga a decoração de Natal
 - `HERO_TITULO_1`, `HERO_TITULO_2`, `HERO_TEXTO`: textos do bloco principal (`\n` quebra a linha)
 - `LOGO_URL`: `https://drive.google.com/thumbnail?id=ID&sz=w600` (arquivo compartilhado como "Qualquer pessoa com o link")

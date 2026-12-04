@@ -21,7 +21,7 @@
 
 const CONFIG = {
   ID_PLANILHA: '',                           // deixe vazio: o ID fica em Propriedades do script (ID_PLANILHA)
-  URL_SITE: 'https://agatha-castro.github.io/floritec-catalogo-v1/', // endereço do site público (troque quando tiver domínio próprio)
+  URL_SITE: 'https://catalogo.floritecpecas.com.br/', // endereço do site público
   ABA: 'Dados',                              // nome da aba com os dados
   TITULO: 'Floritec — Consulta de Peças',
 
