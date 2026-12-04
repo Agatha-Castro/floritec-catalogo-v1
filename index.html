@@ -195,6 +195,10 @@
     .dlg { width:min(640px, calc(100% - 24px)); max-height:min(760px, calc(100vh - 30px)); border:0; border-radius:24px; padding:0; box-shadow:0 30px 100px #071b1c66; color:var(--ink); }
     .dlg::backdrop { background:#102a2bb8; backdrop-filter:blur(4px); }
     .dlg[open] { display:flex; flex-direction:column; overflow:hidden; }
+    /* fundo da janela: claro em cima e escuro embaixo, para não sobrar fio branco nos cantos arredondados */
+    .dlg { background:linear-gradient(to bottom, #f7fbfb 0 50%, var(--escura) 50% 100%); }
+    .dlg-itens { background:#fff; }
+    .dlg-foot { border-radius:0 0 24px 24px; }
     .dlg-head { padding:24px 26px 18px; display:flex; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); background:#f7fbfb; }
     .dlg-itens { padding-top:6px !important; }
     .dlg-head h2 { font-size:1.6rem; margin:0 0 4px; }
