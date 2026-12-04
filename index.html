@@ -88,7 +88,8 @@
     .chip:focus-visible, .link-limpar:focus-visible, .select-row select:focus-visible, .btn-add:focus-visible, .btn-orc:focus-visible { outline:3px solid #55cecf; outline-offset:2px; }
 
     /* Tabela */
-    .tabela-wrap { background:#fff; border:1px solid var(--line); border-radius:17px; overflow-x:auto; }
+    .tabela-wrap { background:#fff; border:2px solid #6fd0d1; border-radius:17px; overflow-x:auto; box-shadow:0 0 0 5px rgba(43,183,186,.14), 0 0 34px rgba(43,183,186,.42), 0 14px 34px rgba(23,44,45,.08); }
+    @supports (color: color-mix(in srgb, red, blue)) { .tabela-wrap { border-color:color-mix(in srgb, var(--teal) 70%, #fff); box-shadow:0 0 0 5px color-mix(in srgb, var(--teal) 14%, transparent), 0 0 34px color-mix(in srgb, var(--teal) 42%, transparent), 0 14px 34px rgba(23,44,45,.08); } }
     table { width:100%; border-collapse:collapse; }
     th { text-align:left; font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; color:#727c7d; font-weight:800; padding:14px 18px; border-bottom:1px solid var(--line); white-space:nowrap; }
     td { padding:13px 18px; border-bottom:1px solid #eef1f1; vertical-align:middle; }
@@ -199,10 +200,10 @@
 
     /* Celular: cada linha da tabela vira um bloco legível */
     @media (max-width:700px) {
-      .tabela-wrap { border:0; background:transparent; overflow:visible; }
+      .tabela-wrap { border:0; background:transparent; overflow:visible; box-shadow:none !important; }
       table, tbody { display:block; }
       thead { display:none; }
-      tbody tr { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; background:#fff; border:1px solid var(--line); border-radius:15px; padding:14px 16px; margin-bottom:10px; }
+      tbody tr { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; background:#fff; border:2px solid #6fd0d1; border-radius:15px; padding:14px 16px; margin-bottom:14px; box-shadow:0 0 0 4px rgba(43,183,186,.12), 0 0 22px rgba(43,183,186,.34); }
       tbody tr:hover { background:#fff; }
       td { padding:0; border:0; }
       td.c-meta { order:1; background:#eaf8f8; color:#147f82; border-radius:7px; padding:3px 8px; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
@@ -706,7 +707,12 @@
     if (I.preco >= 0) { opt('preco-asc', 'Menor preço'); opt('preco-desc', 'Maior preço'); }
     if (I.chave >= 0) opt('nome', 'Nome A–Z');
 
-    textos = d.linhas.map(function (l) { return normalizar(l.join(' ')); });
+    // índice de busca: só texto (marca, tipo, modelo...), sem a coluna de preço
+    textos = d.linhas.map(function (l) {
+      var txt = normalizar(l.filter(function (c, j) { return j !== I.preco; }).join(' '));
+      var palavras = txt.split(/[^a-z0-9]+/).filter(Boolean);
+      return { palavras: palavras, junto: palavras.join('') };
+    });
     $('busca').disabled = false;
     carregarLista();
     desenhar();
@@ -758,8 +764,15 @@
     return tr;
   }
 
+  // Um termo casa quando alguma palavra COMEÇA com ele ("11" acha "11 PRO", mas não "A11" nem "R$ 110").
+  // Termos com letra e número juntos ("iphone13", "a54s") também valem sem espaço.
+  function casa(idx, termo) {
+    for (var k = 0; k < idx.palavras.length; k++) { if (idx.palavras[k].indexOf(termo) === 0) return true; }
+    return /[a-z]/.test(termo) && /\d/.test(termo) && idx.junto.indexOf(termo) !== -1;
+  }
+
   function desenhar() {
-    var termos = normalizar($('busca').value.trim()).split(/\s+/).filter(Boolean).map(function (t) {
+    var termos = normalizar($('busca').value.trim()).split(/[^a-z0-9]+/).filter(Boolean).map(function (t) {
       // "tela" = "display" e "iphone" = marca Apple (aceita plural)
       if (/^(tela|display)s?$/.test(t)) return ['tela', 'display'];
       if (t === 'iphone' || t === 'iphones') return ['iphone', 'apple'];
@@ -774,7 +787,7 @@
         var v = selects[s].el.value;
         if (v && l[selects[s].idx] !== v) ok = false;
       }
-      if (ok) { for (var t = 0; t < termos.length; t++) { if (!termos[t].some(function (alt) { return textos[i].indexOf(alt) !== -1; })) { ok = false; break; } } }
+      if (ok) { for (var t = 0; t < termos.length; t++) { if (!termos[t].some(function (alt) { return casa(textos[i], alt); })) { ok = false; break; } } }
       if (ok) ids.push(i);
     }
 
