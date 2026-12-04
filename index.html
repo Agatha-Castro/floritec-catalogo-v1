@@ -134,6 +134,7 @@
     footer { background:#fff; border-top:1px solid var(--line); padding:30px 24px 34px; text-align:center; color:#7a8586; font-size:.84rem; }
     footer img { height:64px; width:auto; max-width:240px; object-fit:contain; display:block; margin:0 auto; }
     footer p { margin:10px 0 2px; color:#4a5657; font-weight:700; }
+    .direitos { display:block; margin-top:6px; }
     #adm { display:block; width:max-content; margin:12px auto 0; color:#d8dddd; font-size:.65rem; letter-spacing:.04em; }
     #adm:hover { color:#9ba8a8; }
 
@@ -311,6 +312,7 @@
   <img id="logoRodape" alt="Floritec" hidden>
   <p id="subRodape"></p>
   <span id="avisoRodape"></span>
+  <span class="direitos" id="direitos"></span>
   <a id="adm" href="#"></a>
 </footer>
 
@@ -585,6 +587,7 @@
     // rodapé e acesso discreto à página de controle
     $('subRodape').textContent = d.subtituloRodape || '';
     $('avisoRodape').textContent = d.avisoRodape || '';
+    $('direitos').textContent = '© ' + new Date().getFullYear() + ' Floritec. Todos os direitos reservados.';
     $('adm').textContent = d.versao || '';
     if (d.urlAdmin) $('adm').href = d.urlAdmin; else $('adm').addEventListener('click', function (e) { e.preventDefault(); });
 

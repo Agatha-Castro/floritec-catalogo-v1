@@ -54,3 +54,7 @@ Marca | Tipo | Modelo | Preço | Ativo | Código
 - `HERO_TITULO_1`, `HERO_TITULO_2`, `HERO_TEXTO`: textos do bloco principal (`\n` quebra a linha)
 - `LOGO_URL`: `https://drive.google.com/thumbnail?id=ID&sz=w600` (arquivo compartilhado como "Qualquer pessoa com o link")
 - `CACHE_SEGUNDOS`: tempo de atualização automática do catálogo
+
+## Direitos
+
+© Floritec. Todos os direitos reservados. Veja [LICENSE](LICENSE).
