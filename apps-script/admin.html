@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display:none !important; }
+    :root { --teal:#2bb7ba; --teal-dark:#159da1; --ink:#292a2d; --muted:#6f7478; --paper:#f6f8f8; --line:#e4e9e9; --danger:#b43b3b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    .wrap { max-width:1180px; margin:0 auto; padding:20px 20px 80px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; flex-wrap:wrap; }
+    .marca { display:flex; align-items:center; gap:14px; min-width:0; }
+    .marca img { height:46px; max-width:170px; object-fit:contain; display:block; mix-blend-mode:multiply; }
+    .marca .sep { width:2px; height:42px; background:#414044; border-radius:2px; flex-shrink:0; }
+    .kicker { font-size:.72rem; letter-spacing:.14em; font-weight:800; color:var(--teal-dark); }
+    h1 { font:800 1.6rem/1.1 Manrope,sans-serif; margin:2px 0 0; letter-spacing:-.02em; }
+    .topo-acoes { display:flex; gap:10px; align-items:center; }
+    .link { color:#5c6667; font-weight:700; text-decoration:none; font-size:.92rem; }
+    .link:hover { color:var(--teal-dark); }
+    button, .btn { font:inherit; cursor:pointer; }
+    .btn-sec { border:1px solid var(--line); background:#fff; padding:9px 15px; border-radius:10px; font-weight:700; color:var(--ink); }
+    .btn-pri { border:0; background:var(--teal); color:#fff; padding:11px 18px; border-radius:11px; font-weight:800; }
+    .btn-pri:hover { background:var(--teal-dark); }
+    button:disabled { opacity:.6; cursor:default; }
+
+    .login { max-width:410px; margin:56px auto; background:#fff; border:1px solid var(--line); border-radius:22px; padding:34px; box-shadow:0 20px 55px #183d3e14; text-align:center; }
+    .login .cadeado { width:58px; height:58px; border-radius:17px; background:var(--teal); color:#fff; display:grid; place-items:center; margin:0 auto; }
+    .login .cadeado svg { width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .login h2 { font:800 1.4rem Manrope,sans-serif; margin:18px 0 4px; }
+    .login p { color:var(--muted); margin:0 0 20px; }
+    .login input { width:100%; height:48px; border:1px solid var(--line); border-radius:11px; padding:0 14px; font:inherit; }
+    .login input:focus, .filtros input:focus, .filtros select:focus { outline:2px solid var(--teal); outline-offset:1px; }
+    .login button { width:100%; height:48px; margin-top:10px; border:0; border-radius:11px; background:var(--ink); color:#fff; font-weight:800; }
+    .login .erro { min-height:20px; color:var(--danger); font-size:.9rem; margin-top:10px; }
+
+    .barra { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+    .barra strong { font:800 1.7rem Manrope,sans-serif; }
+    .barra span { color:var(--muted); }
+    .aviso { background:#eaf8f8; color:#147f82; border-radius:10px; padding:10px 14px; font-size:.9rem; margin-bottom:14px; }
+    .filtros { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+    .filtros input, .filtros select { height:45px; border:1px solid var(--line); background:#fff; border-radius:11px; padding:0 13px; font:inherit; }
+    .filtros input { flex:1 1 240px; }
+
+    .tabela { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:auto; }
+    table { width:100%; border-collapse:collapse; min-width:860px; }
+    td.c-modelo input[type=text] { min-width:240px; font-weight:700; }
+    th, td { text-align:left; padding:10px 14px; border-bottom:1px solid #edf1f1; vertical-align:middle; }
+    th { font-size:.74rem; text-transform:uppercase; letter-spacing:.07em; color:#7b8787; white-space:nowrap; }
+    tr:last-child td { border-bottom:0; }
+    tr.oculta td { background:#fafafa; }
+    tr.oculta td:not(:last-child) { opacity:.55; }
+    td.nome { font-weight:700; }
+    td input[type=text] { width:100%; min-width:120px; height:38px; padding:0 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+    td input[type=text]:focus { outline:2px solid var(--teal); outline-offset:0; }
+    td input[type=checkbox] { width:22px; height:22px; accent-color:var(--teal); cursor:pointer; }
+    .ok { outline:2px solid #22a55a !important; }
+    .falhou { outline:2px solid #d92d20 !important; }
+    .mais { display:block; margin:20px auto; border:1px solid var(--line); background:#fff; border-radius:999px; padding:10px 22px; font-weight:700; }
+    .vazio { padding:34px; text-align:center; color:var(--muted); }
+
+    dialog { border:0; border-radius:20px; padding:0; width:min(560px, calc(100% - 28px)); box-shadow:0 25px 80px #0005; }
+    dialog::backdrop { background:#152728aa; backdrop-filter:blur(3px); }
+    dialog form { padding:24px; }
+    .dlg-topo { display:flex; justify-content:space-between; align-items:start; gap:10px; }
+    .dlg-topo h2 { font:800 1.4rem Manrope,sans-serif; margin:4px 0 14px; }
+    .dlg-topo button { border:0; background:#eef3f3; width:36px; height:36px; border-radius:50%; font-size:1.4rem; line-height:1; }
+    dialog label { display:block; font-size:.8rem; font-weight:700; color:#5e6969; margin:12px 0; }
+    dialog label input { display:block; width:100%; height:44px; margin-top:6px; border:1px solid var(--line); border-radius:10px; padding:0 12px; font:inherit; }
+    .dlg-acoes { display:flex; justify-content:flex-end; gap:8px; margin-top:20px; }
+    #erroNovo { color:var(--danger); min-height:20px; margin:8px 0 0; font-size:.9rem; }
+
+    #toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); background:#253334; color:#fff; padding:11px 18px; border-radius:10px; opacity:0; transition:.2s; pointer-events:none; max-width:calc(100% - 32px); z-index:50; }
+    #toast.on { opacity:1; transform:translate(-50%,0); }
+    #toast.erro { background:var(--danger); }
+    @media (max-width:560px) { .wrap { padding:14px 12px 70px; } h1 { font-size:1.3rem; } .login { margin:28px auto; padding:26px 20px; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="marca">
+      <img id="logo" alt="" hidden>
+      <span class="sep" id="sep" hidden></span>
+      <div><div class="kicker">ÁREA RESTRITA</div><h1>Controle do catálogo</h1></div>
+    </div>
+    <div class="topo-acoes">
+      <a class="link" id="voltar" href="#" hidden>← Voltar ao catálogo</a>
+      <button class="btn-sec" id="sair" type="button" hidden>Sair</button>
+    </div>
+  </header>
+
+  <section class="login" id="login" hidden>
+    <div class="cadeado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h2>Acesso ao catálogo</h2>
+    <p>Digite a senha para continuar.</p>
+    <form id="formLogin">
+      <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" aria-label="Senha" required>
+      <button id="entrar" type="submit">Entrar</button>
+      <div class="erro" id="erroLogin" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="painel" hidden>
+    <div class="barra">
+      <div><strong id="contagem">0</strong> <span id="rotuloContagem">itens</span></div>
+      <button class="btn-pri" id="novo" type="button">+ Adicionar peça</button>
+    </div>
+    <div class="aviso">As alterações são gravadas na planilha e aparecem na página pública na hora. Todos os campos podem ser editados (altere e saia do campo para salvar).<br>Itens desmarcados em "Ativo" ficam escondidos dos clientes.</div>
+    <div class="filtros">
+      <input id="busca" type="search" placeholder="Buscar peça, marca ou tipo" aria-label="Buscar">
+      <select id="filtroMarca" aria-label="Filtrar por marca"><option value="">Todas as marcas</option></select>
+      <select id="filtroVis" aria-label="Filtrar por visibilidade">
+        <option value="">Ativos e ocultos</option>
+        <option value="ativos">Só ativos</option>
+        <option value="ocultos">Só ocultos</option>
+      </select>
+    </div>
+    <div class="tabela">
+      <table>
+        <thead id="cab"></thead>
+        <tbody id="corpo"></tbody>
+      </table>
+    </div>
+    <button class="mais" id="mais" type="button" hidden>Ver mais</button>
+  </section>
+</div>
+
+<dialog id="dlgNovo">
+  <form id="formNovo">
+    <div class="dlg-topo">
+      <div><div class="kicker">CATÁLOGO</div><h2>Nova peça</h2></div>
+      <button type="button" id="fecharNovo" aria-label="Fechar">×</button>
+    </div>
+    <div id="camposNovo"></div>
+    <div id="erroNovo" role="alert"></div>
+    <div class="dlg-acoes">
+      <button type="button" class="btn-sec" id="cancelarNovo">Cancelar</button>
+      <button type="submit" class="btn-pri" id="salvarNovo">Salvar peça</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var TAM = 100;
+  var token = null, info = {}, dados = null, limite = TAM, urlSite = '';
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function msg(e) { var m = (e && e.message) ? String(e.message) : String(e || 'Erro inesperado.'); return m.replace(/^Error:\s*/, ''); }
+
+  var toastTimer = null;
+  function toast(t, erro) {
+    var b = $('toast'); b.textContent = t; b.className = (erro ? 'erro ' : '') + 'on';
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { b.className = erro ? 'erro' : ''; }, 2600);
+  }
+
+  function guardar(t) { try { if (t) sessionStorage.setItem('flori_tk', t); else sessionStorage.removeItem('flori_tk'); } catch (e) {} }
+  function lerToken() { try { return sessionStorage.getItem('flori_tk'); } catch (e) { return null; } }
+
+  /* ---------- Início ---------- */
+  google.script.run
+    .withSuccessHandler(function (i) { info = i || {}; preparar(); })
+    .withFailureHandler(function () { preparar(); })
+    .getInfoAdmin();
+
+  function preparar() {
+    if (info.titulo) document.title = 'Controle — ' + info.titulo;
+    if (info.corPrimaria) document.documentElement.style.setProperty('--teal', info.corPrimaria);
+    if (info.logo) { var img = $('logo'); img.onerror = function () { img.hidden = true; $('sep').hidden = true; }; img.src = info.logo; img.alt = info.titulo || ''; img.hidden = false; $('sep').hidden = false; }
+    urlSite = info.urlSite || '';
+    if (urlSite) { $('voltar').href = urlSite; $('voltar').hidden = false; }
+
+    $('formLogin').addEventListener('submit', entrar);
+    $('sair').addEventListener('click', sair);
+    $('busca').addEventListener('input', function () { limite = TAM; desenhar(); });
+    $('filtroMarca').addEventListener('change', function () { limite = TAM; desenhar(); });
+    $('filtroVis').addEventListener('change', function () { limite = TAM; desenhar(); });
+    $('mais').addEventListener('click', function () { limite += TAM; desenhar(); });
+    $('novo').addEventListener('click', abrirNovo);
+    $('fecharNovo').addEventListener('click', function () { $('dlgNovo').close(); });
+    $('cancelarNovo').addEventListener('click', function () { $('dlgNovo').close(); });
+    $('formNovo').addEventListener('submit', salvarNovo);
+
+    token = lerToken();
+    if (token) carregar(); else mostrarLogin();
+  }
+
+  function mostrarLogin() {
+    $('login').hidden = false; $('painel').hidden = true; $('sair').hidden = true;
+    $('senha').value = ''; $('senha').focus();
+  }
+
+  function entrar(ev) {
+    ev.preventDefault();
+    var senha = $('senha').value;
+    if (!senha) return;
+    $('entrar').disabled = true; $('erroLogin').textContent = 'Verificando…';
+    google.script.run
+      .withSuccessHandler(function (tk) { token = tk; guardar(tk); $('erroLogin').textContent = ''; $('entrar').disabled = false; carregar(); })
+      .withFailureHandler(function (e) { $('entrar').disabled = false; $('erroLogin').textContent = msg(e); })
+      .loginAdmin(senha);
+  }
+
+  function sair() {
+    if (token) google.script.run.sairAdmin(token);
+    token = null; guardar(null); dados = null;
+    mostrarLogin();
+  }
+
+  function falha(e) {
+    var m = msg(e);
+    if (m.indexOf('Sessão') !== -1) { token = null; guardar(null); mostrarLogin(); $('erroLogin').textContent = m; return; }
+    toast(m, true);
+  }
+
+  /* ---------- Lista ---------- */
+  function carregar() {
+    google.script.run
+      .withSuccessHandler(function (d) {
+        dados = d; limite = TAM;
+        $('login').hidden = true; $('painel').hidden = false; $('sair').hidden = false;
+        montar();
+      })
+      .withFailureHandler(function (e) { token = null; guardar(null); mostrarLogin(); var m = msg(e); if (m.indexOf('Sessão') === -1) toast(m, true); })
+      .adminListar(token);
+  }
+
+  function ia() { return dados.colunas.indexOf(dados.colunaAtivo); }
+  function ikey() { return dados.colunas.indexOf(dados.colunaChave); }
+
+  function montar() {
+    var tr = el('tr');
+    dados.colunas.forEach(function (n) { tr.appendChild(el('th', '', n)); });
+    $('cab').innerHTML = ''; $('cab').appendChild(tr);
+
+    var marcaIdx = dados.pilulas, sel = $('filtroMarca'), atual = sel.value;
+    sel.innerHTML = ''; var o0 = el('option', '', 'Todas as marcas'); o0.value = ''; sel.appendChild(o0);
+    if (marcaIdx >= 0) {
+      var vistos = {};
+      dados.linhas.forEach(function (l) { if (l[marcaIdx]) vistos[l[marcaIdx]] = true; });
+      Object.keys(vistos).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).forEach(function (v) {
+        var o = el('option', '', v); o.value = v; sel.appendChild(o);
+      });
+      sel.value = atual;
+    } else { sel.hidden = true; }
+
+    desenhar();
+  }
+
+  function desenhar() {
+    var q = norm($('busca').value).split(/\s+/).filter(Boolean);
+    var marca = $('filtroMarca').value, vis = $('filtroVis').value;
+    var iAtivo = ia(), ids = [];
+
+    for (var i = 0; i < dados.linhas.length; i++) {
+      var l = dados.linhas[i];
+      if (marca && dados.pilulas >= 0 && l[dados.pilulas] !== marca) continue;
+      if (vis && iAtivo >= 0) {
+        var oculto = String(l[iAtivo]).trim().toLowerCase() === 'não';
+        if (vis === 'ativos' && oculto) continue;
+        if (vis === 'ocultos' && !oculto) continue;
+      }
+      if (q.length) {
+        var t = norm(l.join(' ')), ok = true;
+        for (var k = 0; k < q.length; k++) { if (t.indexOf(q[k]) === -1) { ok = false; break; } }
+        if (!ok) continue;
+      }
+      ids.push(i);
+    }
+
+    $('contagem').textContent = ids.length.toLocaleString('pt-BR');
+    $('rotuloContagem').textContent = ids.length === 1 ? 'item' : 'itens';
+
+    var corpo = $('corpo'); corpo.innerHTML = '';
+    if (!ids.length) {
+      var t0 = el('tr'), d0 = el('td', 'vazio', 'Nenhum item encontrado.'); d0.colSpan = dados.colunas.length; t0.appendChild(d0); corpo.appendChild(t0);
+    } else {
+      var frag = document.createDocumentFragment();
+      ids.slice(0, limite).forEach(function (id) { frag.appendChild(linha(id)); });
+      corpo.appendChild(frag);
+    }
+    $('mais').hidden = ids.length <= limite;
+  }
+
+  function linha(id) {
+    var l = dados.linhas[id], tr = el('tr');
+    if (ia() >= 0 && String(l[ia()]).trim().toLowerCase() === 'não') tr.className = 'oculta';
+    l.forEach(function (valor, j) {
+      var nome = dados.colunas[j], td = el('td');
+      if (j === ikey()) td.className = 'c-modelo';
+      if (dados.editaveis.indexOf(nome) !== -1) td.appendChild(campo(id, j, tr));
+      else { td.textContent = valor; if (j === ikey()) td.className = 'nome'; }
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  function campo(id, j, tr) {
+    var nome = dados.colunas[j], valor = dados.linhas[id][j], inp = document.createElement('input');
+    if (nome === dados.colunaAtivo) {
+      inp.type = 'checkbox'; inp.checked = String(valor).trim().toLowerCase() !== 'não';
+      inp.setAttribute('aria-label', 'Ativo');
+      inp.addEventListener('change', function () { salvar(id, j, inp.checked ? 'sim' : 'não', inp, tr); });
+    } else {
+      inp.type = 'text'; inp.value = valor; inp.setAttribute('aria-label', nome);
+      inp.addEventListener('change', function () { salvar(id, j, inp.value, inp, tr); });
+    }
+    return inp;
+  }
+
+  function salvar(id, j, valor, inp, tr) {
+    var chave = dados.linhas[id][ikey()];
+    inp.disabled = true;
+    google.script.run
+      .withSuccessHandler(function (res) {
+        inp.disabled = false;
+        dados.linhas[id][j] = res.valor;
+        if (inp.type === 'checkbox') tr.className = inp.checked ? '' : 'oculta'; else inp.value = res.valor;
+        inp.classList.add('ok'); setTimeout(function () { inp.classList.remove('ok'); }, 1100);
+        toast('Salvo');
+      })
+      .withFailureHandler(function (e) {
+        inp.disabled = false;
+        if (inp.type === 'checkbox') inp.checked = !inp.checked; else inp.value = dados.linhas[id][j];
+        inp.classList.add('falhou'); setTimeout(function () { inp.classList.remove('falhou'); }, 1500);
+        falha(e);
+      })
+      .salvarCampo(token, dados.linhaIds[id], chave, dados.colunas[j], valor);
+  }
+
+  /* ---------- Nova peça ---------- */
+  var camposNovo = [];
+  function abrirNovo() {
+    var box = $('camposNovo'); box.innerHTML = ''; camposNovo = []; $('erroNovo').textContent = '';
+    dados.colunas.forEach(function (nome, j) {
+      if (nome === dados.colunaAtivo) return;
+      var lab = el('label', '', nome), inp = document.createElement('input');
+      inp.type = 'text';
+      if (nome === dados.colunaChave) inp.required = true;
+      lab.appendChild(inp); box.appendChild(lab); camposNovo.push({ nome: nome, inp: inp });
+    });
+    $('dlgNovo').showModal();
+    if (camposNovo.length) camposNovo[0].inp.focus();
+  }
+
+  function salvarNovo(ev) {
+    ev.preventDefault();
+    var item = {}; camposNovo.forEach(function (c) { item[c.nome] = c.inp.value; });
+    $('salvarNovo').disabled = true; $('erroNovo').textContent = '';
+    google.script.run
+      .withSuccessHandler(function () { $('salvarNovo').disabled = false; $('dlgNovo').close(); toast('Peça adicionada'); carregar(); })
+      .withFailureHandler(function (e) { $('salvarNovo').disabled = false; var m = msg(e); if (m.indexOf('Sessão') !== -1) { $('dlgNovo').close(); falha(e); } else $('erroNovo').textContent = m; })
+      .adicionarItem(token, item);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floritec — Consulta de Peças</title>
+  <meta name="description" content="Catálogo de peças para celular da Floritec. Pesquise telas e baterias por modelo e peça seu orçamento pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Floritec — Consulta de Peças">
+  <meta property="og:description" content="Pesquise telas e baterias por modelo e peça seu orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#17292a">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display:none !important; }
+    :root { --teal:#2bb7ba; --teal-dark:#159da1; --titulo:#56d3d1; --escura:#17292a; --ink:#292a2d; --muted:#6f7478; --paper:#f6f8f8; --line:#e4e9e9; --zap:#21bd67; --shadow:0 18px 50px rgba(23,44,45,.10); }
+    @supports (color: color-mix(in srgb, red, blue)) { :root { --teal-dark:color-mix(in srgb, var(--teal) 78%, #000); } }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    button, input, select { font:inherit; }
+    .wa { width:20px; height:20px; fill:currentColor; flex-shrink:0; display:block; }
+
+    /* Topo */
+    .site-header { height:88px; background:#fff; border-bottom:1px solid #e4e9e9; position:sticky; top:0; z-index:30; }
+    .header-inner { height:100%; max-width:1180px; margin:auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; align-items:center; min-width:0; }
+    .brand img { height:60px; width:auto; max-width:240px; object-fit:contain; display:block; }
+    .brand span { font:800 1.2rem Manrope,sans-serif; }
+    .header-action, .contact-copy .cta-btn { display:inline-flex; align-items:center; gap:10px; background:var(--ink); color:#fff; border-radius:999px; padding:12px 20px; font-weight:700; transition:.2s; white-space:nowrap; }
+    .header-action:hover, .contact-copy .cta-btn:hover { background:var(--teal-dark); transform:translateY(-1px); }
+
+    /* Bloco principal */
+    .hero { position:relative; overflow:hidden; color:#fff; text-align:center; background:linear-gradient(135deg, var(--escura) 0%, #223b3c 55%, var(--escura) 100%); }
+    @supports (color: color-mix(in srgb, red, blue)) { .hero { background:linear-gradient(135deg, var(--escura) 0%, color-mix(in srgb, var(--escura) 82%, #fff) 55%, var(--escura) 100%); } }
+    .hero::before { content:""; position:absolute; width:480px; height:480px; right:-120px; top:-150px; border-radius:50%; background:radial-gradient(circle, var(--teal), transparent 68%); opacity:.35; }
+    .hero::after { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size:42px 42px; -webkit-mask-image:linear-gradient(to bottom, #000, transparent); mask-image:linear-gradient(to bottom, #000, transparent); pointer-events:none; }
+    .hero-content { position:relative; z-index:2; max-width:950px; margin:auto; padding:46px 24px 34px; }
+    .eyebrow, .kicker { display:inline-block; text-transform:uppercase; letter-spacing:.15em; font-size:.79rem; font-weight:800; }
+    .eyebrow { color:#84e6e4; }
+    .hero h1 { font:800 clamp(2.6rem,6vw,5.2rem)/.98 Manrope,sans-serif; letter-spacing:-.055em; margin:12px 0 18px; }
+    .hero h1 .t2 { color:var(--titulo); }
+    .hero p.texto { max-width:670px; margin:0 auto 22px; white-space:pre-line; color:#cfdddd; font-size:1.08rem; }
+    .search-shell { max-width:760px; margin:auto; height:66px; background:#fff; border-radius:18px; display:flex; align-items:center; padding:0 16px; box-shadow:0 18px 50px rgba(0,0,0,.22); text-align:left; }
+    .search-shell.cat-busca { max-width:none; margin:0 0 18px; height:58px; box-shadow:0 6px 22px rgba(23,41,42,.08); border:1px solid #dfe8e8; }
+    .search-shell svg { width:25px; height:25px; flex-shrink:0; fill:none; stroke:#4c5b5c; stroke-width:1.8; stroke-linecap:round; }
+    .search-shell input { flex:1; border:0; outline:0; padding:0 14px; color:var(--ink); font-size:1.06rem; min-width:0; background:transparent; }
+    .search-shell button { display:none; border:0; background:#eef4f4; color:#405253; border-radius:9px; padding:7px 11px; font-weight:700; cursor:pointer; }
+    .hero-meta { margin-top:0; color:#aac0c1; font-size:.88rem; }
+
+
+    /* Decoração de Natal (liga/desliga em TEMA_NATAL no Codigo.gs) */
+    .xmas { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+    .xmas svg { position:absolute; left:0; top:0; width:100%; height:50px; overflow:visible; }
+    .xmas .fio { fill:none; stroke:#0b1415; stroke-width:2; opacity:.85; }
+    .xmas .lampada { animation:pisca 2.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+    .xmas .soquete { fill:#0b1415; }
+    @keyframes pisca { 0%,100% { opacity:1; filter:drop-shadow(0 0 5px currentColor); } 50% { opacity:.45; filter:none; } }
+    .neve i { position:absolute; top:-12px; border-radius:50%; background:#fff; opacity:.85; animation:cai linear infinite; }
+    @keyframes cai { from { transform:translate3d(0,0,0); } to { transform:translate3d(var(--dx,20px),620px,0); } }
+    @media (prefers-reduced-motion: reduce) { .neve { display:none; } .xmas .lampada { animation:none; } }
+
+    /* Catálogo */
+    .catalog-section { max-width:1180px; margin:auto; padding:38px 24px 38px; scroll-margin-top:96px; }
+    .catalog-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:25px; }
+    .kicker { color:var(--teal-dark); }
+    h2 { font:800 clamp(2rem,4vw,3.2rem)/1.08 Manrope,sans-serif; letter-spacing:-.04em; margin:8px 0 0; }
+    .result-count { color:var(--muted); white-space:nowrap; }
+    .result-count strong { color:var(--ink); font-size:1.3rem; }
+    .filter-row { display:flex; gap:8px; overflow-x:auto; padding-bottom:12px; scrollbar-width:none; }
+    .filter-row::-webkit-scrollbar { display:none; }
+    .chip { white-space:nowrap; border:1px solid var(--line); background:#fff; border-radius:999px; padding:9px 15px; font-weight:700; color:#5c6667; cursor:pointer; transition:.18s; }
+    .chip:hover { border-color:#a9cdce; }
+    .chip.active { background:var(--teal); border-color:var(--teal); color:#fff; }
+    .select-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:4px 0 22px; }
+    .select-row label { font-size:.78rem; line-height:1.2; text-transform:uppercase; letter-spacing:.08em; color:#727c7d; font-weight:800; display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; height:44px; padding:0 12px 0 14px; }
+    .select-row select { border:0; background:transparent; color:var(--ink); font-weight:700; font-size:.92rem; line-height:1.2; height:100%; padding:0; margin:0; outline:0; max-width:210px; cursor:pointer; }
+    .link-limpar { border:0; background:none; color:var(--teal-dark); font-weight:800; cursor:pointer; padding:8px; }
+    .chip:focus-visible, .link-limpar:focus-visible, .select-row select:focus-visible, .btn-add:focus-visible, .btn-orc:focus-visible { outline:3px solid #55cecf; outline-offset:2px; }
+
+    /* Tabela */
+    .tabela-wrap { background:#fff; border:1px solid var(--line); border-radius:17px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; }
+    th { text-align:left; font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; color:#727c7d; font-weight:800; padding:14px 18px; border-bottom:1px solid var(--line); white-space:nowrap; }
+    td { padding:13px 18px; border-bottom:1px solid #eef1f1; vertical-align:middle; }
+    tr:last-child td { border-bottom:0; }
+    tbody tr:hover { background:#fafcfc; }
+    td.c-meta { color:#5c6667; white-space:nowrap; }
+    td.c-chave { font:700 .98rem/1.35 Manrope,sans-serif; }
+    td.c-preco { font:800 1.08rem Manrope,sans-serif; white-space:nowrap; }
+    td.c-acoes { text-align:right; white-space:nowrap; }
+    .vazio, .carregando, .erro { padding:48px 20px; text-align:center; color:var(--muted); }
+    .erro { color:#b42318; }
+    .btn-add, .btn-orc { display:inline-block; border-radius:9px; padding:8px 12px; font-size:.82rem; font-weight:800; cursor:pointer; line-height:1.2; }
+    .btn-add { border:1px solid #c7dddd; background:#fff; color:#267e80; margin-right:6px; }
+    .btn-add:hover { border-color:var(--teal); }
+    .btn-add.on { background:#e6f7f7; border-color:#bfe3e3; color:#147f82; }
+    .btn-orc { border:1px solid transparent; background:#eefafa; color:#13888b; }
+    .btn-orc:hover { background:var(--teal); color:#fff; }
+    .mais { display:block; margin:26px auto 0; border:1px solid #c7dddd; background:#fff; border-radius:999px; padding:12px 24px; font-weight:800; color:#267e80; cursor:pointer; }
+
+    
+    /* Faixa escura */
+    .trust-strip { max-width:1180px; margin:0 auto 38px; background:var(--ink); border-radius:24px; color:#fff; padding:28px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .trust-strip article { display:flex; align-items:center; gap:15px; padding:12px 20px; border-right:1px solid rgba(255,255,255,.1); }
+    .trust-strip article:last-child { border:0; }
+    .trust-strip .n { font:800 2.2rem Manrope,sans-serif; color:#5dd1d0; min-width:48px; }
+    .trust-strip strong { display:block; }
+    .trust-strip p { margin:2px 0 0; color:#aebbbc; font-size:.84rem; }
+
+    /* Contato */
+    .contact-section { max-width:1180px; margin:0 auto 28px; padding:60px; border-radius:28px; background:#dff5f4; display:grid; grid-template-columns:1.05fr .95fr; gap:70px; }
+    @supports (color: color-mix(in srgb, red, blue)) { .contact-section { background:color-mix(in srgb, var(--teal) 17%, #fff); } }
+    .contact-copy p { color:#556768; max-width:500px; margin:20px 0 30px; }
+    .location-list { display:grid; gap:12px; align-content:start; }
+    .location-list article { background:#fff; padding:20px; border-radius:14px; }
+    .location-list article span { color:var(--teal-dark); font-size:.76rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    .location-list article strong { display:block; margin:5px 0; }
+    .location-list article p { margin:0; color:var(--muted); font-size:.9rem; }
+    .contact-links { display:flex; flex-wrap:wrap; gap:10px 18px; padding:4px; }
+    .contact-links a { font-weight:700; color:var(--teal-dark); }
+
+    /* Informações */
+    .infos { max-width:1180px; margin:0 auto 32px; padding:0 24px; display:grid; gap:10px; }
+    details { background:#fff; border:1px solid var(--line); border-radius:14px; padding:0 18px; }
+    summary { cursor:pointer; padding:15px 0; font-weight:700; }
+    details p { margin:0 0 10px; font-size:.92rem; color:#4a5657; }
+    details[open] summary { border-bottom:1px solid var(--line); margin-bottom:12px; }
+
+    /* Rodapé */
+    footer { background:#fff; border-top:1px solid var(--line); padding:30px 24px 34px; text-align:center; color:#7a8586; font-size:.84rem; }
+    footer img { height:64px; width:auto; max-width:240px; object-fit:contain; display:block; margin:0 auto; }
+    footer p { margin:10px 0 2px; color:#4a5657; font-weight:700; }
+    #adm { display:block; width:max-content; margin:12px auto 0; color:#d8dddd; font-size:.65rem; letter-spacing:.04em; }
+    #adm:hover { color:#9ba8a8; }
+
+    /* Botão fixo do WhatsApp */
+    .fab { position:fixed; right:20px; bottom:20px; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:var(--zap); color:#fff; box-shadow:0 10px 25px rgba(16,80,40,.32); z-index:40; transition:transform .2s; }
+    .fab:hover { transform:scale(1.07); }
+    .fab .wa { width:26px; height:26px; }
+
+    .fab-topo { position:fixed; right:20px; bottom:78px; width:48px; height:48px; border-radius:50%; border:0; display:grid; place-items:center; background:var(--teal); color:#fff; box-shadow:0 8px 20px rgba(21,157,161,.35); cursor:pointer; z-index:40; opacity:0; transform:translateY(10px); pointer-events:none; transition:opacity .2s, transform .2s, background .2s; }
+    .fab-topo.on { opacity:1; transform:none; pointer-events:auto; }
+    .fab-topo:hover { background:var(--teal-dark); }
+    .fab-topo svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+
+    /* Lista de orçamento */
+    .barra-lista { position:fixed; left:16px; right:80px; bottom:20px; max-width:480px; z-index:40; display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--ink); color:#fff; border:0; border-radius:16px; padding:12px 16px; box-shadow:0 10px 30px rgba(0,0,0,.3); cursor:pointer; text-align:left; }
+    .barra-lista strong { display:block; font-size:.92rem; }
+    .barra-lista small { color:#aebbbc; font-size:.78rem; }
+    .barra-lista .ver { background:var(--teal); color:#fff; border-radius:10px; padding:8px 12px; font-weight:800; font-size:.85rem; white-space:nowrap; }
+    .dlg { width:min(640px, calc(100% - 24px)); max-height:min(760px, calc(100vh - 30px)); border:0; border-radius:24px; padding:0; box-shadow:0 30px 100px #071b1c66; color:var(--ink); }
+    .dlg::backdrop { background:#102a2bb8; backdrop-filter:blur(4px); }
+    .dlg[open] { display:flex; flex-direction:column; }
+    .dlg-head { padding:24px 26px 14px; display:flex; justify-content:space-between; gap:16px; }
+    .dlg-head h2 { font-size:1.6rem; margin:0 0 4px; }
+    .dlg-head p { margin:0; color:var(--muted); font-size:.92rem; }
+    .dlg-head button { border:0; background:#edf3f3; width:38px; height:38px; border-radius:50%; font-size:1.5rem; line-height:1; cursor:pointer; flex-shrink:0; }
+    .dlg-itens { padding:4px 26px; overflow:auto; flex:1; }
+    .item { display:grid; grid-template-columns:1fr auto; gap:6px 14px; padding:14px 0; border-bottom:1px solid #edf1f1; align-items:center; }
+    .item:last-child { border-bottom:0; }
+    .item .nome { font-weight:700; line-height:1.35; }
+    .item .unit { color:var(--muted); font-size:.85rem; }
+    .item .sub { font:800 1rem Manrope,sans-serif; text-align:right; white-space:nowrap; }
+    .item .ctl { display:flex; align-items:center; gap:10px; justify-content:flex-end; }
+    .qtd { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    .qtd button { border:0; background:#f3f7f7; width:34px; height:34px; font-size:1.1rem; cursor:pointer; }
+    .qtd button:hover { background:#e4f1f1; }
+    .qtd span { min-width:34px; text-align:center; font-weight:700; }
+    .rem { border:0; background:none; color:#b43b3b; font-weight:700; cursor:pointer; padding:6px; font-size:.85rem; }
+    .lista-vazia { padding:40px 10px; text-align:center; color:var(--muted); }
+    .dlg-foot { border-top:1px solid var(--line); padding:16px 26px 22px; display:grid; gap:14px; }
+    .total { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+    .total strong { font:800 1.4rem Manrope,sans-serif; }
+    .total small { display:block; color:var(--muted); font-size:.78rem; font-weight:400; }
+    .dlg-acoes { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .btn-enviar { display:inline-flex; align-items:center; justify-content:center; gap:10px; background:var(--zap); color:#fff; border-radius:999px; padding:13px 22px; font-weight:800; flex:1 1 220px; }
+    .btn-enviar:hover { filter:brightness(.93); }
+    .btn-texto { border:0; background:none; color:#b43b3b; font-weight:700; cursor:pointer; padding:8px; }
+
+    #toast { position:fixed; left:50%; bottom:92px; transform:translate(-50%,16px); background:#253334; color:#fff; padding:11px 18px; border-radius:12px; opacity:0; transition:.2s; pointer-events:none; z-index:70; max-width:calc(100% - 32px); text-align:center; font-size:.92rem; }
+    #toast.on { opacity:1; transform:translate(-50%,0); }
+
+    @media (max-width:850px) {
+      .trust-strip { margin-left:18px; margin-right:18px; grid-template-columns:1fr; }
+      .trust-strip article { border-right:0; border-bottom:1px solid rgba(255,255,255,.1); }
+      .contact-section { margin-left:18px; margin-right:18px; padding:38px 28px; grid-template-columns:1fr; gap:35px; }
+    }
+
+    /* Celular: cada linha da tabela vira um bloco legível */
+    @media (max-width:700px) {
+      .tabela-wrap { border:0; background:transparent; overflow:visible; }
+      table, tbody { display:block; }
+      thead { display:none; }
+      tbody tr { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; background:#fff; border:1px solid var(--line); border-radius:15px; padding:14px 16px; margin-bottom:10px; }
+      tbody tr:hover { background:#fff; }
+      td { padding:0; border:0; }
+      td.c-meta { order:1; background:#eaf8f8; color:#147f82; border-radius:7px; padding:3px 8px; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
+      td.c-chave { order:2; flex:1 0 100%; font-size:1rem; }
+      td.c-preco { order:3; font-size:1.2rem; margin-right:auto; }
+      td.c-acoes { order:5; flex:1 0 100%; display:flex; gap:8px; text-align:left; margin-top:6px; }
+      td.c-acoes .btn-add, td.c-acoes .btn-orc { flex:1; text-align:center; margin:0; padding:10px 8px; font-size:.88rem; }
+      td.vazio-td { flex:1 0 100%; }
+    }
+    @media (max-width:560px) {
+      .site-header { height:74px; }
+      .header-inner { padding:0 16px; }
+      .brand img { height:48px; max-width:150px; }
+      .header-action { font-size:.8rem; padding:9px 13px; gap:8px; }
+      .header-action .wa { width:18px; height:18px; }
+      .hero-content { padding:44px 18px 30px; }
+      .hero h1 { font-size:2.75rem; }
+      .hero p.texto { font-size:.97rem; }
+      .search-shell { height:59px; border-radius:15px; padding:0 13px; }
+      .catalog-section { padding:32px 16px 34px; }
+      .catalog-head { align-items:start; }
+      .result-count { font-size:.83rem; padding-top:10px; }
+      .select-row { display:grid; grid-template-columns:1fr; }
+      .select-row label { justify-content:space-between; }
+      .trust-strip { border-radius:18px; }
+      .contact-section { border-radius:20px; }
+      .fab { right:14px; bottom:14px; width:44px; height:44px; }
+      .fab .wa { width:24px; height:24px; }
+      .fab-topo { right:14px; bottom:68px; width:44px; height:44px; }
+      .barra-lista { left:12px; right:70px; bottom:14px; }
+      .dlg-head, .dlg-itens, .dlg-foot { padding-left:18px; padding-right:18px; }
+      #toast { bottom:84px; }
+    }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#" id="marca" aria-label="Início">
+      <img id="logo" alt="Floritec" hidden>
+      <span id="nomeMarca"></span>
+    </a>
+    <a id="zap" class="header-action" target="_blank" rel="noopener" hidden>
+      <svg class="wa" aria-hidden="true"><use href="#wa"/></svg>
+      <span id="zapTexto"></span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="xmas" id="xmas" aria-hidden="true" hidden><div id="luzes"></div><div class="neve" id="neve"></div></div>
+    <div class="hero-content">
+      <span class="eyebrow" id="heroBadge"></span>
+      <h1><span id="t1">Carregando…</span><br><span class="t2" id="t2"></span></h1>
+      <p class="texto" id="heroTexto"></p>
+      <div class="hero-meta" id="meta"></div>
+    </div>
+  </section>
+
+  <section class="catalog-section" id="catalogo" aria-label="Catálogo de peças">
+    <div class="catalog-head">
+      <div><span class="kicker">CONSULTA RÁPIDA</span><h2>Encontre sua peça</h2></div>
+      <div class="result-count" id="contagem"></div>
+    </div>
+      <div class="search-shell cat-busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="busca" type="search" placeholder="Ex.: iPhone 13, G84, A54..." autocomplete="off" aria-label="Buscar peça" disabled>
+        <button id="limparBusca" type="button" aria-label="Limpar busca">Limpar</button>
+      </div>
+    <div class="filter-row" id="pilulas" aria-label="Filtrar por marca"></div>
+    <div class="select-row">
+      <span id="selects" style="display:contents"></span>
+      <label>Ordenar <select id="ordem"></select></label>
+      <button id="limpar" class="link-limpar" type="button" hidden>Limpar filtros</button>
+    </div>
+    <div class="tabela-wrap">
+      <table>
+        <thead id="cab"></thead>
+        <tbody id="corpo"><tr><td class="carregando">Carregando dados…</td></tr></tbody>
+      </table>
+    </div>
+    <button id="mais" class="mais" type="button" hidden></button>
+  </section>
+
+  <section class="trust-strip" id="stats"></section>
+
+  <section class="contact-section">
+    <div class="contact-copy">
+      <span class="kicker">ATENDIMENTO FLORITEC</span>
+      <h2>Achou a peça?<br>Agora é só chamar.</h2>
+      <p>Envie o item pelo WhatsApp e confirme disponibilidade, entrega e condições com nossa equipe.</p>
+      <a id="zap2" class="cta-btn" target="_blank" rel="noopener" hidden>
+        <svg class="wa" aria-hidden="true"><use href="#wa"/></svg>
+        <span>Solicitar orçamento no WhatsApp</span>
+      </a>
+    </div>
+    <div class="location-list">
+      <span id="unidades" style="display:contents"></span>
+      <div class="contact-links" id="contatos"></div>
+    </div>
+  </section>
+
+  <section class="infos" id="infos"></section>
+</main>
+
+<footer>
+  <img id="logoRodape" alt="Floritec" hidden>
+  <p id="subRodape"></p>
+  <span id="avisoRodape"></span>
+  <a id="adm" href="#"></a>
+</footer>
+
+<a id="fab" class="fab" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp" hidden>
+  <svg class="wa" aria-hidden="true"><use href="#wa"/></svg>
+</a>
+
+<button id="topo" class="fab-topo" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<button id="barraLista" class="barra-lista" type="button" hidden>
+  <span><strong id="barraTxt"></strong><small id="barraTotal"></small></span>
+  <span class="ver">Ver lista</span>
+</button>
+
+<dialog id="dlgLista" class="dlg" aria-labelledby="tituloLista">
+  <div class="dlg-head">
+    <div>
+      <h2 id="tituloLista">Lista de orçamento</h2>
+      <p>Confira as peças e envie para a equipe confirmar a disponibilidade.</p>
+    </div>
+    <button id="fecharLista" type="button" aria-label="Fechar">×</button>
+  </div>
+  <div class="dlg-itens" id="itensLista"></div>
+  <div class="dlg-foot" id="rodapeLista">
+    <div class="total">
+      <div>Total da tabela<small>Valores sujeitos à confirmação.</small></div>
+      <strong id="totalLista"></strong>
+    </div>
+    <div class="dlg-acoes">
+      <button id="limparLista" class="btn-texto" type="button">Limpar lista</button>
+      <a id="enviarLista" class="btn-enviar" target="_blank" rel="noopener">
+        <svg class="wa" aria-hidden="true"><use href="#wa"/></svg>
+        <span>Enviar pelo WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  var TAM = 100, CHAVE_LS = 'floritec_lista_v1';
+  var d = null, textos = [], selects = [], pilulaAtual = '', limite = TAM;
+  var lista = [], numeroWa = '', limiteLista = 25;
+  var I = { chave: -1, preco: -1, pil: -1 };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function normalizar(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function moeda(n) { return Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+  // Só trata como número textos que realmente são valores (ex.: "R$ 1.200,00")
+  function numero(v) {
+    var s = String(v).trim();
+    if (!/^(R\$\s*)?[\d.]+(,\d+)?$/.test(s)) return null;
+    var n = parseFloat(s.replace(/^R\$\s*/, '').replace(/\./g, '').replace(',', '.'));
+    return isNaN(n) ? null : n;
+  }
+
+  var toastTimer = null;
+  function aviso(t) {
+    var b = $('toast'); b.textContent = t; b.classList.add('on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { b.classList.remove('on'); }, 2600);
+  }
+
+  /* ---------- Dados (Apps Script) ----------
+     Endereço da implantação do Apps Script + "?p=dados".
+     Troque se criar uma implantação nova (Implantar > Gerenciar implantações > URL do app da Web). */
+  var API_DADOS = 'COLE_AQUI_A_URL_DO_APP/exec?p=dados';
+
+  function falhaCarregar() {
+    $('t1').textContent = 'Não foi possível carregar';
+    $('corpo').innerHTML = '<tr><td class="erro">Tente novamente em alguns instantes.</td></tr>';
+  }
+  fetch(API_DADOS, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) { if (!data || data.erro || !data.colunas) throw new Error((data && data.erro) || 'Dados inválidos'); iniciar(data); })
+    .catch(function (e) { if (window.console) console.error(e); falhaCarregar(); });
+
+  /* ---------- WhatsApp ---------- */
+  function linkWa(texto) { return 'https://wa.me/' + numeroWa + '?text=' + encodeURIComponent(texto || ''); }
+
+  function nomeLinha(l) {
+    var cols = (d.colunasNome && d.colunasNome.length) ? d.colunasNome : [d.colunaChave];
+    var vals = cols.map(function (c) { var i = d.colunas.indexOf(c); return i >= 0 ? String(l[i]).trim() : ''; });
+    var modelo = normalizar(vals[vals.length - 1]);
+    // não repete o que o modelo já diz (ex.: Tipo "Bateria" + Modelo "Bateria iPhone 13")
+    var partes = vals.filter(function (v, k) { return v && (k === vals.length - 1 || modelo.indexOf(normalizar(v)) === -1); });
+    return partes.length ? partes.join(' ') : String(l[I.chave] || '').trim();
+  }
+  function precoLinha(l) { return I.preco >= 0 ? String(l[I.preco]).trim() : ''; }
+
+  function msgItem(nome, preco) {
+    return 'Oi, vim pelo catálogo da Floritec e quero consultar esta peça:\n\n*' + nome + '*' +
+      (preco ? '\nValor da tabela: *' + preco + '*' : '') + '\n\nPode confirmar a disponibilidade?';
+  }
+  function msgLista() {
+    var linhas = lista.map(function (i) { return i.qtd + 'x *' + i.nome + '*' + (i.preco ? ' — ' + i.preco : ''); });
+    var t = totalLista();
+    return 'Oi, vim pelo catálogo da Floritec e quero consultar estas peças:\n\n' + linhas.join('\n') +
+      (t !== null ? '\n\nTotal da tabela: *' + moeda(t) + '*' : '') + '\n\nPode confirmar a disponibilidade?';
+  }
+
+  /* ---------- Lista de orçamento ---------- */
+  function novoItem(nome, preco, qtd) { return { nome: nome, preco: preco, valor: numero(preco), qtd: qtd }; }
+  function totalLista() {
+    var t = 0;
+    for (var k = 0; k < lista.length; k++) { if (lista[k].valor === null) return null; t += lista[k].valor * lista[k].qtd; }
+    return t;
+  }
+  function salvarLista() {
+    try { localStorage.setItem(CHAVE_LS, JSON.stringify(lista.map(function (i) { return { k: i.nome, q: i.qtd }; }))); } catch (e) {}
+  }
+  function carregarLista() {
+    var salvo = [];
+    try { salvo = JSON.parse(localStorage.getItem(CHAVE_LS) || '[]'); } catch (e) {}
+    var mapa = new Map();
+    d.linhas.forEach(function (l) { var n = nomeLinha(l); if (!mapa.has(n)) mapa.set(n, precoLinha(l)); });
+    lista = [];
+    if (Array.isArray(salvo)) {
+      salvo.forEach(function (s) {
+        if (s && typeof s.k === 'string' && mapa.has(s.k)) {
+          lista.push(novoItem(s.k, mapa.get(s.k), Math.min(99, Math.max(1, parseInt(s.q, 10) || 1))));
+        }
+      });
+    }
+    lista = lista.slice(0, limiteLista);
+    atualizarBarra();
+  }
+  function naLista(nome) { return lista.some(function (i) { return i.nome === nome; }); }
+
+  function adicionar(nome, preco) {
+    var ex = lista.filter(function (i) { return i.nome === nome; })[0];
+    if (ex) { ex.qtd = Math.min(99, ex.qtd + 1); }
+    else if (lista.length >= limiteLista) { aviso('A lista aceita até ' + limiteLista + ' peças por pedido. Envie esta e monte outra em seguida.'); return false; }
+    else { lista.push(novoItem(nome, preco, 1)); }
+    salvarLista(); atualizarBarra();
+    return true;
+  }
+
+  function atualizarBarra() {
+    var n = lista.reduce(function (s, i) { return s + i.qtd; }, 0);
+    $('barraLista').hidden = lista.length === 0;
+    $('barraTxt').textContent = 'Lista de orçamento · ' + n + (n === 1 ? ' peça' : ' peças');
+    var t = totalLista();
+    $('barraTotal').textContent = t === null ? 'Valores a confirmar' : 'Total da tabela ' + moeda(t);
+    $('enviarLista').href = lista.length ? linkWa(msgLista()) : '#';
+  }
+
+  function mudou() { salvarLista(); atualizarBarra(); renderLista(); }
+
+  function renderLista() {
+    var box = $('itensLista'); box.innerHTML = '';
+    if (!lista.length) {
+      box.appendChild(el('div', 'lista-vazia', 'Sua lista está vazia. Use o botão "+ Lista" nas peças que quiser consultar.'));
+      $('rodapeLista').hidden = true;
+      return;
+    }
+    $('rodapeLista').hidden = false;
+    lista.forEach(function (it) {
+      var row = el('div', 'item');
+      var info = el('div');
+      info.appendChild(el('div', 'nome', it.nome));
+      info.appendChild(el('div', 'unit', it.preco ? it.preco + ' cada' : 'Valor a confirmar'));
+      row.appendChild(info);
+      row.appendChild(el('div', 'sub', it.valor === null ? '' : moeda(it.valor * it.qtd)));
+
+      var ctl = el('div', 'ctl');
+      var q = el('div', 'qtd');
+      var menos = el('button', '', '−'); menos.type = 'button'; menos.setAttribute('aria-label', 'Diminuir quantidade de ' + it.nome);
+      var mais = el('button', '', '+'); mais.type = 'button'; mais.setAttribute('aria-label', 'Aumentar quantidade de ' + it.nome);
+      menos.addEventListener('click', function () { if (it.qtd > 1) { it.qtd--; mudou(); } });
+      mais.addEventListener('click', function () { if (it.qtd < 99) { it.qtd++; mudou(); } });
+      q.appendChild(menos); q.appendChild(el('span', '', String(it.qtd))); q.appendChild(mais);
+      var rem = el('button', 'rem', 'Remover'); rem.type = 'button'; rem.setAttribute('aria-label', 'Remover ' + it.nome + ' da lista');
+      rem.addEventListener('click', function () { lista = lista.filter(function (x) { return x !== it; }); mudou(); });
+      ctl.appendChild(q); ctl.appendChild(rem);
+      row.appendChild(ctl);
+      box.appendChild(row);
+    });
+    var t = totalLista();
+    $('totalLista').textContent = t === null ? 'A confirmar' : moeda(t);
+    $('enviarLista').href = linkWa(msgLista());
+  }
+
+  function abrirLista() { renderLista(); $('dlgLista').showModal(); }
+
+  /* ---------- Montagem da página ---------- */
+  function iniciar(data) {
+    d = data;
+    I.chave = d.colunas.indexOf(d.colunaChave);
+    I.preco = d.colunas.indexOf(d.colunaPreco);
+    I.pil = d.pilulas;
+    limiteLista = d.limiteLista || 25;
+    numeroWa = String(d.whatsapp || '').replace(/\D/g, '');
+
+    document.title = d.titulo;
+    var raiz = document.documentElement.style;
+    raiz.setProperty('--teal', d.corPrimaria || '#2bb7ba');
+    raiz.setProperty('--titulo', d.corTitulo || '#56d3d1');
+    raiz.setProperty('--escura', d.corEscura || '#17292a');
+
+    if (d.logo) { var ic = document.createElement('link'); ic.rel = 'icon'; ic.href = d.logo; document.head.appendChild(ic); }
+
+    // logo (ou nome, se não houver logo)
+    $('nomeMarca').textContent = d.titulo;
+    if (d.logo) {
+      [['logo', true], ['logoRodape', false]].forEach(function (par) {
+        var img = $(par[0]);
+        img.onerror = function () { img.hidden = true; if (par[1]) $('nomeMarca').hidden = false; };
+        img.src = d.logo; img.hidden = false;
+      });
+      $('nomeMarca').hidden = true;
+    }
+
+    // botões do WhatsApp (topo, chamada final e botão fixo)
+    if (numeroWa) {
+      var link = linkWa(d.mensagem);
+      ['zap2', 'fab'].forEach(function (id) { $(id).href = link; $(id).hidden = false; });
+      if (d.textoBotao) { $('zap').href = link; $('zap').hidden = false; $('zapTexto').textContent = d.textoBotao; }
+      if (d.iconeWhatsapp) {
+        Array.prototype.forEach.call(document.querySelectorAll('svg.wa'), function (svg) {
+          var img = new Image(); img.className = 'wa'; img.alt = ''; img.src = d.iconeWhatsapp;
+          img.onerror = function () { img.replaceWith(svg); };
+          svg.replaceWith(img);
+        });
+      }
+    }
+
+    // bloco principal
+    $('heroBadge').textContent = d.heroBadge || '';
+    $('t1').textContent = d.heroTitulo1 || d.titulo;
+    $('t2').textContent = d.heroTitulo2 || '';
+    $('heroTexto').textContent = d.heroTexto || '';
+    $('meta').textContent = d.textoAtualizacao || '';
+    if (d.natal) natal();
+
+    // números
+    (d.estatisticas || []).forEach(function (s) {
+      var a = el('article');
+      a.appendChild(el('span', 'n', s.valor));
+      var t = el('div'); t.appendChild(el('strong', '', s.titulo)); t.appendChild(el('p', '', s.texto));
+      a.appendChild(t); $('stats').appendChild(a);
+    });
+
+    // unidades e contatos
+    (d.unidades || []).forEach(function (u) {
+      var a = el('article');
+      a.appendChild(el('span', '', u.nome));
+      a.appendChild(el('strong', '', u.local));
+      a.appendChild(el('p', '', u.endereco));
+      $('unidades').appendChild(a);
+    });
+    if (d.email) { var a1 = el('a', '', d.email); a1.href = 'mailto:' + d.email; $('contatos').appendChild(a1); }
+    if (d.instagram) {
+      var a2 = el('a', '', '@' + d.instagram); a2.href = 'https://www.instagram.com/' + encodeURIComponent(d.instagram);
+      a2.target = '_blank'; a2.rel = 'noopener'; $('contatos').appendChild(a2);
+    }
+
+    // blocos de informação
+    (d.informacoes || []).forEach(function (bloco) {
+      var det = el('details');
+      det.appendChild(el('summary', '', bloco.titulo));
+      (bloco.linhas || []).forEach(function (t) { det.appendChild(el('p', '', t)); });
+      $('infos').appendChild(det);
+    });
+
+    // rodapé e acesso discreto à página de controle
+    $('subRodape').textContent = d.subtituloRodape || '';
+    $('avisoRodape').textContent = d.avisoRodape || '';
+    $('adm').textContent = d.versao || '';
+    if (d.urlAdmin) $('adm').href = d.urlAdmin; else $('adm').addEventListener('click', function (e) { e.preventDefault(); });
+
+    // eventos
+    $('busca').addEventListener('input', function () { limite = TAM; desenhar(); });
+    $('busca').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); $('busca').blur(); }
+    });
+    $('limparBusca').addEventListener('click', function () { $('busca').value = ''; $('busca').focus(); limite = TAM; desenhar(); });
+    $('ordem').addEventListener('change', function () { limite = TAM; desenhar(); });
+    $('mais').addEventListener('click', function () { limite += TAM; desenhar(); });
+    $('limpar').addEventListener('click', limparFiltros);
+    $('marca').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    $('barraLista').addEventListener('click', abrirLista);
+    $('fecharLista').addEventListener('click', function () { $('dlgLista').close(); });
+    $('dlgLista').addEventListener('click', function (e) { if (e.target === $('dlgLista')) $('dlgLista').close(); });
+    $('dlgLista').addEventListener('close', desenhar);
+    $('limparLista').addEventListener('click', function () { lista = []; mudou(); });
+
+    montar();
+  }
+
+
+  /* ---------- Decoração de Natal ---------- */
+  var natalLigado = false;
+  function natal() {
+    $('xmas').hidden = false;
+    var neve = $('neve');
+    for (var k = 0; k < 28; k++) {
+      var f = document.createElement('i'), tam = 3 + Math.random() * 4;
+      f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + tam + 'px;height:' + tam + 'px;opacity:' + (0.4 + Math.random() * 0.5) +
+        ';animation-duration:' + (9 + Math.random() * 9) + 's;animation-delay:-' + (Math.random() * 16) + 's;--dx:' + (Math.round(Math.random() * 60) - 30) + 'px';
+      neve.appendChild(f);
+    }
+    desenharLuzes();
+    if (!natalLigado) { natalLigado = true; window.addEventListener('resize', desenharLuzes); }
+  }
+  function desenharLuzes() {
+    var box = $('luzes'), W = box.parentNode.clientWidth || window.innerWidth;
+    var cores = ['#ff4d4d', '#ffd24d', '#4dd97a', '#4dc3ff', '#ff8ad8'];
+    var seg = W < 600 ? 90 : 140, n = Math.max(2, Math.round(W / seg)), w = W / n, ns = 'http://www.w3.org/2000/svg', c = 0;
+    var svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' 50'); svg.setAttribute('preserveAspectRatio', 'none');
+    for (var i = 0; i < n; i++) {
+      var x0 = i * w, x1 = x0 + w, cx = x0 + w / 2, y0 = 4, cy = 40;
+      var p = document.createElementNS(ns, 'path'); p.setAttribute('class', 'fio');
+      p.setAttribute('d', 'M' + x0 + ' ' + y0 + ' Q' + cx + ' ' + cy + ' ' + x1 + ' ' + y0); svg.appendChild(p);
+      [0.2, 0.5, 0.8].forEach(function (t) {
+        var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y0;
+        var g = document.createElementNS(ns, 'g'), cor = cores[c++ % cores.length];
+        var soq = document.createElementNS(ns, 'rect'); soq.setAttribute('class', 'soquete'); soq.setAttribute('x', x - 2); soq.setAttribute('y', y); soq.setAttribute('width', 4); soq.setAttribute('height', 5);
+        var lamp = document.createElementNS(ns, 'ellipse'); lamp.setAttribute('class', 'lampada'); lamp.setAttribute('cx', x); lamp.setAttribute('cy', y + 11); lamp.setAttribute('rx', 4.2); lamp.setAttribute('ry', 6.2);
+        lamp.setAttribute('fill', cor); lamp.style.color = cor; lamp.style.animationDelay = (-(c * 0.55) % 2.4) + 's';
+        g.appendChild(soq); g.appendChild(lamp); svg.appendChild(g);
+      });
+    }
+    box.innerHTML = ''; box.appendChild(svg);
+  }
+
+  /* ---------- Voltar ao topo ---------- */
+  (function () {
+    var b = $('topo');
+    function checar() { b.classList.toggle('on', (window.pageYOffset || document.documentElement.scrollTop) > 420); }
+    window.addEventListener('scroll', checar, { passive: true });
+    b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    checar();
+  })();
+
+  function rotuloDe(nome) { return (d.rotulos && d.rotulos[nome]) || {}; }
+
+  function montar() {
+    // cabeçalho
+    var tr = el('tr');
+    d.colunas.forEach(function (nome) { tr.appendChild(el('th', '', nome)); });
+    tr.appendChild(el('th', '', ''));
+    $('cab').appendChild(tr);
+
+    // botões arredondados (ex.: marcas)
+    if (I.pil >= 0) {
+      var vistos = {};
+      d.linhas.forEach(function (l) { if (l[I.pil]) vistos[l[I.pil]] = true; });
+      pilula('', rotuloDe(d.colunas[I.pil]).todos || 'Todas');
+      Object.keys(vistos).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).forEach(function (v) { pilula(v, v); });
+    }
+
+    // menus de seleção
+    d.filtros.forEach(function (idx) {
+      var nome = d.colunas[idx], rot = rotuloDe(nome);
+      var w = el('label', '', (rot.rotulo || nome) + ' ');
+      var sel = el('select'); sel.setAttribute('aria-label', rot.rotulo || nome);
+      var p = el('option', '', rot.todos || 'Todos'); p.value = ''; sel.appendChild(p);
+      var vs = {};
+      d.linhas.forEach(function (l) { if (l[idx]) vs[l[idx]] = true; });
+      Object.keys(vs).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).forEach(function (v) {
+        var o = el('option', '', v); o.value = v; sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () { limite = TAM; desenhar(); });
+      w.appendChild(sel); $('selects').appendChild(w);
+      selects.push({ idx: idx, el: sel });
+    });
+
+    // ordenação
+    var ord = $('ordem');
+    function opt(v, t) { var o = el('option', '', t); o.value = v; ord.appendChild(o); }
+    opt('rel', 'Ordem da lista');
+    if (I.preco >= 0) { opt('preco-asc', 'Menor preço'); opt('preco-desc', 'Maior preço'); }
+    if (I.chave >= 0) opt('nome', 'Nome A–Z');
+
+    textos = d.linhas.map(function (l) { return normalizar(l.join(' ')); });
+    $('busca').disabled = false;
+    carregarLista();
+    desenhar();
+  }
+
+  function pilula(valor, texto) {
+    var b = el('button', 'chip' + (valor === pilulaAtual ? ' active' : ''), texto);
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      pilulaAtual = valor; limite = TAM;
+      Array.prototype.forEach.call($('pilulas').children, function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      desenhar();
+    });
+    $('pilulas').appendChild(b);
+  }
+
+  function limparFiltros() {
+    $('busca').value = ''; $('ordem').value = 'rel';
+    selects.forEach(function (s) { s.el.value = ''; });
+    pilulaAtual = '';
+    Array.prototype.forEach.call($('pilulas').children, function (x, i) { x.classList.toggle('active', i === 0); });
+    limite = TAM; desenhar();
+  }
+
+  function linhaTabela(l) {
+    var tr = el('tr'), nome = nomeLinha(l), preco = precoLinha(l);
+    l.forEach(function (c, j) {
+      var td = el('td');
+      if (j === I.preco) { td.className = 'c-preco'; td.textContent = c; }
+      else if (j === I.chave) { td.className = 'c-chave'; td.textContent = c; }
+      else { td.className = 'c-meta'; td.textContent = c; if (!c) td.hidden = true; }
+      tr.appendChild(td);
+    });
+
+    var ac = el('td', 'c-acoes');
+    var add = el('button', 'btn-add' + (naLista(nome) ? ' on' : ''), naLista(nome) ? '✓ Na lista' : '+ Lista');
+    add.type = 'button';
+    add.setAttribute('aria-label', 'Adicionar ' + nome + ' à lista de orçamento');
+    add.addEventListener('click', function () {
+      if (naLista(nome)) { abrirLista(); return; }
+      if (adicionar(nome, preco)) { add.textContent = '✓ Na lista'; add.classList.add('on'); aviso('Adicionado à lista de orçamento'); }
+    });
+    var orc = el('a', 'btn-orc', 'Orçamento');
+    orc.href = linkWa(msgItem(nome, preco)); orc.target = '_blank'; orc.rel = 'noopener';
+    orc.setAttribute('aria-label', 'Pedir orçamento de ' + nome + ' pelo WhatsApp');
+    ac.appendChild(add); ac.appendChild(orc);
+    tr.appendChild(ac);
+    return tr;
+  }
+
+  function desenhar() {
+    var termos = normalizar($('busca').value.trim()).split(/\s+/).filter(Boolean).map(function (t) {
+      // "tela" = "display" e "iphone" = marca Apple (aceita plural)
+      if (/^(tela|display)s?$/.test(t)) return ['tela', 'display'];
+      if (t === 'iphone' || t === 'iphones') return ['iphone', 'apple'];
+      return [t];
+    });
+
+    var ids = [];
+    for (var i = 0; i < d.linhas.length; i++) {
+      var l = d.linhas[i], ok = true;
+      if (I.pil >= 0 && pilulaAtual && l[I.pil] !== pilulaAtual) ok = false;
+      for (var s = 0; s < selects.length && ok; s++) {
+        var v = selects[s].el.value;
+        if (v && l[selects[s].idx] !== v) ok = false;
+      }
+      if (ok) { for (var t = 0; t < termos.length; t++) { if (!termos[t].some(function (alt) { return textos[i].indexOf(alt) !== -1; })) { ok = false; break; } } }
+      if (ok) ids.push(i);
+    }
+
+    var modo = $('ordem').value;
+    if (modo !== 'rel') {
+      ids.sort(function (a, b) {
+        if (modo === 'nome') return String(d.linhas[a][I.chave]).localeCompare(String(d.linhas[b][I.chave]), 'pt-BR', { numeric: true });
+        var x = numero(d.linhas[a][I.preco]), y = numero(d.linhas[b][I.preco]);
+        if (x === null && y === null) return 0;
+        if (x === null) return 1;
+        if (y === null) return -1;
+        return modo === 'preco-asc' ? x - y : y - x;
+      });
+    }
+
+    var corpo = $('corpo'); corpo.innerHTML = '';
+    if (!ids.length) {
+      var tr0 = el('tr'), td0 = el('td', 'vazio vazio-td', 'Nenhuma peça encontrada. Tente buscar só pelo modelo, como “A54” ou “iPhone 13”.');
+      td0.colSpan = d.colunas.length + 1; tr0.appendChild(td0); corpo.appendChild(tr0);
+    } else {
+      var frag = document.createDocumentFragment();
+      ids.slice(0, limite).forEach(function (id) { frag.appendChild(linhaTabela(d.linhas[id])); });
+      corpo.appendChild(frag);
+    }
+
+    var total = ids.length, cont = $('contagem'); cont.innerHTML = '';
+    cont.appendChild(el('strong', '', total.toLocaleString('pt-BR')));
+    cont.appendChild(document.createTextNode(total === 1 ? ' resultado' : ' resultados'));
+
+    var restam = total - limite;
+    if (restam > 0) { $('mais').textContent = 'Mostrar mais (' + restam.toLocaleString('pt-BR') + ' restantes)'; $('mais').hidden = false; }
+    else { $('mais').hidden = true; }
+
+    var tem = $('busca').value.trim() !== '';
+    $('limparBusca').style.display = tem ? 'block' : 'none';
+    $('limpar').hidden = !(tem || pilulaAtual !== '' || modo !== 'rel' || selects.some(function (s) { return s.el.value !== ''; }));
+  }
+</script>
+</body>
+</html>
