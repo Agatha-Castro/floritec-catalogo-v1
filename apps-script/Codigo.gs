@@ -38,7 +38,7 @@ const CONFIG = {
   COLUNA_PRECO: 'Preço',
   COLUNA_ATIVO: 'Ativo',                     // linhas com "não" ficam ocultas ('' para desativar)
   // Página de controle: colunas exibidas (na ordem) e quais podem ser alteradas
-  COLUNAS_ADMIN: ['Marca', 'Tipo', 'Modelo', 'Preço', 'Código', 'Ativo'],
+  COLUNAS_ADMIN: ['Tipo', 'Marca', 'Modelo', 'Preço', 'Código', 'Ativo'],
   COLUNAS_EDITAVEIS: ['Marca', 'Tipo', 'Modelo', 'Preço', 'Código', 'Ativo'],
   CACHE_SEGUNDOS: 600,                       // 10 minutos (o texto "a cada X minutos" da página acompanha este valor)
 
