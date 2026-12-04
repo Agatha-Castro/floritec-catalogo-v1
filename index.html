@@ -181,12 +181,14 @@
     .dlg-head p { margin:0; color:var(--muted); font-size:.92rem; }
     .dlg-head button { border:0; background:#edf3f3; width:38px; height:38px; border-radius:50%; font-size:1.5rem; line-height:1; cursor:pointer; flex-shrink:0; }
     .dlg-itens { padding:4px 26px; overflow:auto; flex:1; }
-    .item { display:grid; grid-template-columns:1fr auto; gap:6px 14px; padding:14px 0; border-bottom:1px solid #edf1f1; align-items:center; }
+    .item { display:grid; grid-template-columns:minmax(0,1fr) auto 124px; grid-template-areas:'info ctl sub'; gap:6px 16px; padding:14px 0; border-bottom:1px solid #edf1f1; align-items:center; }
+    .item .info { grid-area:info; min-width:0; }
     .item:last-child { border-bottom:0; }
     .item .nome { font-weight:700; line-height:1.35; }
     .item .unit { color:var(--muted); font-size:.85rem; }
-    .item .sub { font:800 1rem Manrope,sans-serif; text-align:right; white-space:nowrap; }
-    .item .ctl { display:flex; align-items:center; gap:10px; justify-content:flex-end; }
+    .item .sub { grid-area:sub; font:800 1rem Manrope,sans-serif; text-align:right; white-space:nowrap; }
+    .item .ctl { grid-area:ctl; display:flex; align-items:center; gap:10px; }
+    .item .rem { width:70px; text-align:left; }
     .qtd { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
     .qtd button { border:0; background:#f3f7f7; width:34px; height:34px; font-size:1.1rem; cursor:pointer; }
     .qtd button:hover { background:#e4f1f1; }
@@ -255,6 +257,12 @@
       .fab-topo { right:14px; bottom:68px; width:44px; height:44px; }
       .barra-lista { left:12px; right:70px; bottom:14px; }
       .dlg-head, .dlg-itens, .dlg-foot { padding-left:18px; padding-right:18px; }
+      .item { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:'info sub' 'ctl ctl'; }
+      .btn-enviar, .btn-texto { white-space:nowrap; }
+      .btn-texto { padding:8px 4px; }
+      .btn-enviar { padding:9px 13px; font-size:.86rem; }
+      .total strong { font-size:1.2rem; }
+      .total small { font-size:.72rem; }
       #toast { bottom:84px; }
     }
   </style>
@@ -434,6 +442,14 @@
     var partes = vals.filter(function (v, k) { return v && (k === vals.length - 1 || modelo.indexOf(normalizar(v)) === -1); });
     return partes.length ? partes.join(' ') : String(l[I.chave] || '').trim();
   }
+  // Texto da cópia: colunas na ordem da tabela (sem o preço), sem repetir o que o modelo já diz
+  function copiaLinha(l) {
+    var modelo = I.chave >= 0 ? normalizar(String(l[I.chave])) : '';
+    return l.filter(function (c, j) {
+      var v = String(c).trim();
+      return j !== I.preco && v && (j === I.chave || modelo.indexOf(normalizar(v)) === -1);
+    }).map(function (c) { return String(c).trim(); }).join(' ');
+  }
   function precoLinha(l) { return I.preco >= 0 ? String(l[I.preco]).trim() : ''; }
 
   function msgItem(nome, preco) {
@@ -505,7 +521,7 @@
     $('rodapeLista').hidden = false;
     lista.forEach(function (it) {
       var row = el('div', 'item');
-      var info = el('div');
+      var info = el('div', 'info');
       info.appendChild(el('div', 'nome', it.nome));
       info.appendChild(el('div', 'unit', it.preco ? it.preco + ' cada' : 'Valor a confirmar'));
       row.appendChild(info);
@@ -757,7 +773,7 @@
 
   function linhaTabela(l) {
     var tr = el('tr'), nome = nomeLinha(l), preco = precoLinha(l);
-    tr._copia = nome + (preco ? ' — ' + preco : '');
+    tr._copia = copiaLinha(l) + (preco ? ' — ' + preco : '');
     l.forEach(function (c, j) {
       var td = el('td');
       if (j === I.preco) { td.className = 'c-preco'; td.textContent = c; }
@@ -807,8 +823,8 @@
 
   function desenhar() {
     var termos = normalizar($('busca').value.trim()).split(/[^a-z0-9]+/).filter(Boolean).map(function (t) {
-      // "tela" = "display" e "iphone" = marca Apple (aceita plural)
-      if (/^(tela|display)s?$/.test(t)) return ['tela', 'display'];
+      // "tela" = "display" = "frontal" e "iphone" = marca Apple (aceita plural)
+      if (/^(tela|display|frontal)s?$/.test(t) || t === 'frontais') return ['tela', 'display', 'frontal'];
       if (t === 'iphone' || t === 'iphones') return ['iphone', 'apple'];
       return [t];
     });
