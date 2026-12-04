@@ -56,6 +56,10 @@ Marca | Tipo | Modelo | Preço | Ativo | Código
 - `LOGO_URL`: `https://drive.google.com/thumbnail?id=ID&sz=w600` (arquivo compartilhado como "Qualquer pessoa com o link")
 - `CACHE_SEGUNDOS`: tempo de atualização automática do catálogo
 
+## Visibilidade
+
+O site não aparece em buscadores (marcação `noindex` no `index.html`). Só acessa quem recebe o link. Não crie um `robots.txt` bloqueando o site: isso impediria o Google de ler a marcação `noindex`.
+
 ## Direitos
 
 © Floritec. Todos os direitos reservados. Veja [LICENSE](LICENSE).
