@@ -88,15 +88,24 @@
     .chip:focus-visible, .link-limpar:focus-visible, .select-row select:focus-visible, .btn-add:focus-visible, .btn-orc:focus-visible { outline:3px solid #55cecf; outline-offset:2px; }
 
     /* Tabela */
-    .tabela-wrap { background:#fff; border:2px solid #6fd0d1; border-radius:17px; overflow-x:auto; box-shadow:0 0 0 5px rgba(43,183,186,.14), 0 0 34px rgba(43,183,186,.42), 0 14px 34px rgba(23,44,45,.08); }
-    @supports (color: color-mix(in srgb, red, blue)) { .tabela-wrap { border-color:color-mix(in srgb, var(--teal) 70%, #fff); box-shadow:0 0 0 5px color-mix(in srgb, var(--teal) 14%, transparent), 0 0 34px color-mix(in srgb, var(--teal) 42%, transparent), 0 14px 34px rgba(23,44,45,.08); } }
-    table { width:100%; border-collapse:collapse; }
+    .tabela-wrap { background:#fff; border:1.5px solid #9fe0e0; border-radius:17px; overflow-x:auto; box-shadow:0 0 0 3px rgba(43,183,186,.08), 0 0 20px rgba(43,183,186,.22), 0 12px 30px rgba(23,44,45,.06); }
+    @supports (color: color-mix(in srgb, red, blue)) { .tabela-wrap { border-color:color-mix(in srgb, var(--teal) 45%, #fff); box-shadow:0 0 0 3px color-mix(in srgb, var(--teal) 8%, transparent), 0 0 20px color-mix(in srgb, var(--teal) 22%, transparent), 0 12px 30px rgba(23,44,45,.06); } }
+    table { width:100%; border-collapse:collapse; table-layout:fixed; }
+    /* Larguras fixas: Tipo, Marca e Preço iguais; Modelo fica com todo o espaço que sobra */
+    th.w-meta, th.w-preco { width:146px; }
+    th.w-acoes { width:214px; }
+    @media (max-width:1100px) and (min-width:901px) {
+      th, td { padding-left:12px; padding-right:12px; }
+      th.w-meta, th.w-preco { width:132px; } th.w-acoes { width:198px; }
+      td.c-preco { font-size:1rem; }
+      .btn-add { margin-right:4px; } .btn-add, .btn-orc { padding:8px 10px; }
+    }
     th { text-align:left; font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; color:#727c7d; font-weight:800; padding:14px 18px; border-bottom:1px solid var(--line); white-space:nowrap; }
     td { padding:13px 18px; border-bottom:1px solid #eef1f1; vertical-align:middle; }
     tr:last-child td { border-bottom:0; }
     tbody tr:hover { background:#fafcfc; }
-    td.c-meta { color:#5c6667; white-space:nowrap; }
-    td.c-chave { font:700 .98rem/1.35 Manrope,sans-serif; }
+    td.c-meta { color:#5c6667; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    td.c-chave { font:700 .98rem/1.35 Manrope,sans-serif; overflow-wrap:anywhere; }
     td.c-preco { font:800 1.08rem Manrope,sans-serif; white-space:nowrap; }
     td.c-acoes { text-align:right; white-space:nowrap; }
     .vazio, .carregando, .erro { padding:48px 20px; text-align:center; color:var(--muted); }
@@ -199,11 +208,11 @@
     }
 
     /* Celular: cada linha da tabela vira um bloco legível */
-    @media (max-width:700px) {
+    @media (max-width:900px) {
       .tabela-wrap { border:0; background:transparent; overflow:visible; box-shadow:none !important; }
       table, tbody { display:block; }
       thead { display:none; }
-      tbody tr { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; background:#fff; border:2px solid #6fd0d1; border-radius:15px; padding:14px 16px; margin-bottom:14px; box-shadow:0 0 0 4px rgba(43,183,186,.12), 0 0 22px rgba(43,183,186,.34); }
+      tbody tr { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; background:#fff; border:1.5px solid #9fe0e0; border-radius:15px; padding:14px 16px; margin-bottom:12px; box-shadow:0 0 0 3px rgba(43,183,186,.07), 0 0 14px rgba(43,183,186,.18); }
       tbody tr:hover { background:#fff; }
       td { padding:0; border:0; }
       td.c-meta { order:1; background:#eaf8f8; color:#147f82; border-radius:7px; padding:3px 8px; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
@@ -672,8 +681,10 @@
   function montar() {
     // cabeçalho
     var tr = el('tr');
-    d.colunas.forEach(function (nome) { tr.appendChild(el('th', '', nome)); });
-    tr.appendChild(el('th', '', ''));
+    d.colunas.forEach(function (nome, j) {
+      tr.appendChild(el('th', j === I.chave ? 'w-chave' : j === I.preco ? 'w-preco' : 'w-meta', nome));
+    });
+    tr.appendChild(el('th', 'w-acoes', ''));
     $('cab').appendChild(tr);
 
     // botões arredondados (ex.: marcas)
