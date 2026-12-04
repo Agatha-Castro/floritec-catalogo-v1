@@ -71,7 +71,7 @@ const CONFIG = {
     { nome: 'Matriz', local: 'Campinas, São José', endereco: 'Rua Elizeu Di Bernardi, 720 — Sala 05' },
     { nome: 'Filial', local: 'Centro, Florianópolis', endereco: 'Rua Felipe Schmidt, 303 — Sala 306' }
   ],
-  EMAIL: 'contato@floritec.com.br',
+  EMAIL: 'floritecpecas@gmail.com',
   INSTAGRAM: 'floritecpecas',                 // só o nome de usuário, sem @
   SUBTITULO_RODAPE: 'Distribuidora de peças para celulares',
   AVISO_RODAPE: 'Preços e disponibilidade sujeitos à confirmação.',

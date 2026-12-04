@@ -8,7 +8,13 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Floritec — Consulta de Peças">
   <meta property="og:description" content="Pesquise telas e baterias por modelo e peça seu orçamento pelo WhatsApp.">
+  <meta property="og:image" content="https://agatha-castro.github.io/floritec-catalogo-v1/icones/previa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="theme-color" content="#17292a">
+  <link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icones/favicon-16.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -523,8 +529,6 @@
     raiz.setProperty('--teal', d.corPrimaria || '#2bb7ba');
     raiz.setProperty('--titulo', d.corTitulo || '#56d3d1');
     raiz.setProperty('--escura', d.corEscura || '#17292a');
-
-    if (d.logo) { var ic = document.createElement('link'); ic.rel = 'icon'; ic.href = d.logo; document.head.appendChild(ic); }
 
     // logo (ou nome, se não houver logo)
     $('nomeMarca').textContent = d.titulo;
