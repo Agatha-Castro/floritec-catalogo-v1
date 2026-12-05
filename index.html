@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Questrial&display=swap" rel="stylesheet">
   <style>
     [hidden] { display:none !important; }
     :root { --teal:#2bb7ba; --teal-dark:#159da1; --titulo:#56d3d1; --escura:#17292a; --ink:#292a2d; --muted:#6f7478; --paper:#f6f8f8; --line:#e4e9e9; --zap:#21bd67; --shadow:0 18px 50px rgba(23,44,45,.10); }
@@ -37,8 +37,13 @@
     .site-header { height:88px; background:#fff; border-bottom:1px solid #e4e9e9; position:sticky; top:0; z-index:30; }
     .header-inner { height:100%; max-width:1180px; margin:auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
     .brand { display:flex; align-items:center; min-width:0; }
-    .brand img { height:60px; width:auto; max-width:240px; object-fit:contain; display:block; }
-    .brand span { font:800 1.2rem Manrope,sans-serif; }
+    .brand img { height:64px; width:auto; max-width:240px; object-fit:contain; display:block; }
+    .brand #nomeMarca { font:800 1.2rem Manrope,sans-serif; }
+    .brand { gap:16px; }
+    .brand .div-v { width:1.5px; height:34px; background:#d5dede; flex-shrink:0; }
+    .brand .tagline, footer p#subRodape { font-family:"Century Gothic", CenturyGothic, Questrial, AppleGothic, sans-serif; }
+    .brand .tagline { color:#5f6b6c; font-size:.74rem; font-weight:400; letter-spacing:.05em; text-transform:uppercase; line-height:1.4; white-space:nowrap; flex-shrink:0; }
+    @media (max-width:760px) { .brand .div-v, .tagline { display:none; } }
     .header-action, .contact-copy .cta-btn { display:inline-flex; align-items:center; gap:10px; background:var(--ink); color:#fff; border-radius:999px; padding:12px 20px; font-weight:700; transition:.2s; white-space:nowrap; }
     .header-action:hover, .contact-copy .cta-btn:hover { background:var(--teal-dark); transform:translateY(-1px); }
 
@@ -60,6 +65,17 @@
     .search-shell button { display:none; border:0; background:#eef4f4; color:#405253; border-radius:9px; padding:7px 11px; font-weight:700; cursor:pointer; }
     .hero-meta { margin-top:0; color:#aac0c1; font-size:.88rem; }
 
+
+    /* Silhuetas de aparelhos no fundo do topo (decorativas, bem suaves) */
+    .aparelhos { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+    .ap { position:absolute; fill:none; stroke:rgba(255,255,255,.10); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .ap .tela { stroke:rgba(86,211,209,.16); }
+    .ap-1 { width:150px; left:4%; top:22%; transform:rotate(-14deg); }
+    .ap-2 { width:120px; left:12%; top:50%; transform:rotate(8deg); stroke:rgba(86,211,209,.14); }
+    .ap-3 { width:150px; right:5%; top:30%; transform:rotate(12deg); }
+    .ap-4 { width:62px; right:15%; top:16%; transform:rotate(-10deg); stroke:rgba(86,211,209,.16); }
+    @media (max-width:1000px) { .ap-1 { left:-3%; } .ap-2 { left:2%; } .ap-3 { right:-3%; } .ap-4 { right:6%; } }
+    @media (max-width:700px) { .ap-1 { width:96px; left:-30px; top:10%; } .ap-2 { display:none; } .ap-3 { width:96px; right:-34px; top:58%; } .ap-4 { width:40px; right:5%; top:6%; } }
 
     /* Decoração de Natal (liga/desliga em TEMA_NATAL no Codigo.gs) */
     .xmas { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
@@ -142,7 +158,7 @@
 
     
     /* Faixa escura */
-    .trust-strip { max-width:1180px; margin:0 auto 38px; background:var(--ink); border-radius:24px; color:#fff; padding:28px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .trust-strip { width:calc(100% - 48px); max-width:1132px; margin:0 auto 38px; box-sizing:border-box; background:var(--ink); border-radius:24px; color:#fff; padding:28px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
     .trust-strip article { display:flex; align-items:center; gap:15px; padding:12px 20px; border-right:1px solid rgba(255,255,255,.1); }
     .trust-strip article:last-child { border:0; }
     .trust-strip .n { font:800 2.2rem Manrope,sans-serif; color:#5dd1d0; min-width:48px; }
@@ -150,7 +166,7 @@
     .trust-strip p { margin:2px 0 0; color:#aebbbc; font-size:.84rem; }
 
     /* Contato */
-    .contact-section { max-width:1180px; margin:0 auto 28px; padding:60px; border-radius:28px; background:#dff5f4; display:grid; grid-template-columns:1.05fr .95fr; gap:70px; }
+    .contact-section { width:calc(100% - 48px); max-width:1132px; margin:0 auto 28px; box-sizing:border-box; padding:60px; border-radius:28px; background:#dff5f4; display:grid; grid-template-columns:1.05fr .95fr; gap:70px; }
     @supports (color: color-mix(in srgb, red, blue)) { .contact-section { background:color-mix(in srgb, var(--teal) 17%, #fff); } }
     .contact-copy { display:flex; flex-direction:column; align-items:flex-start; }
     .contact-copy p { color:#556768; max-width:500px; margin:20px 0 30px; }
@@ -160,13 +176,22 @@
     .location-list article span { color:var(--teal-dark); font-size:.76rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
     .location-list article strong { display:block; margin:5px 0; }
     .location-list article p { margin:0; color:var(--muted); font-size:.9rem; }
+    .mini { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .mini:empty { display:none; }
+    .mini article { background:#fff; padding:16px 18px 16px 20px; border-radius:14px; }
+    .mini h3 { display:flex; align-items:flex-start; gap:8px; margin:0 0 10px; line-height:1.3; color:var(--teal-dark); font-size:.76rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    .mini h3 svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+    .mini dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:3px 10px; font-size:.9rem; }
+    .mini dt { color:var(--muted); white-space:nowrap; } .mini dd { margin:0; font-weight:700; text-align:right; white-space:nowrap; }
+    .mini ul { margin:0; padding:0; list-style:none; display:grid; gap:3px; font-size:.9rem; font-weight:700; }
+    @media (max-width:420px) { .mini { grid-template-columns:1fr; } }
     .contact-links { display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px; padding:0 20px; min-height:48px; margin-top:auto; }
     .contact-links a { display:inline-flex; align-items:center; gap:8px; font-weight:700; color:var(--teal-dark); }
     .contact-links a:hover { text-decoration:underline; }
     .contact-links svg { width:20px; height:20px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
 
     /* Informações */
-    .infos { max-width:1180px; margin:0 auto 32px; padding:0 24px; display:grid; gap:10px; }
+    .infos { width:calc(100% - 48px); max-width:1132px; margin:0 auto 32px; padding:0; box-sizing:border-box; display:grid; gap:10px; }
     details { background:#fff; border:1px solid var(--line); border-radius:14px; padding:0 18px; }
     summary { cursor:pointer; padding:15px 0; font-weight:700; }
     details p { margin:0 0 10px; font-size:.92rem; color:#4a5657; }
@@ -176,6 +201,7 @@
     footer { background:#fff; border-top:1px solid var(--line); padding:30px 24px 34px; text-align:center; color:#7a8586; font-size:.84rem; }
     footer img { height:64px; width:auto; max-width:240px; object-fit:contain; display:block; margin:0 auto; }
     footer p { margin:10px 0 2px; color:#4a5657; font-weight:700; }
+    footer p#subRodape { font-weight:400; letter-spacing:.05em; text-transform:uppercase; font-size:.86rem; }
     .direitos { display:block; margin-top:6px; }
     #adm { display:block; width:max-content; margin:12px auto 0; color:#d8dddd; font-size:.65rem; letter-spacing:.04em; }
     #adm:hover { color:#9ba8a8; }
@@ -240,9 +266,9 @@
     #toast.on { opacity:1; transform:translate(-50%,0); }
 
     @media (max-width:850px) {
-      .trust-strip { margin-left:18px; margin-right:18px; grid-template-columns:1fr; }
+      .trust-strip { grid-template-columns:1fr; }
       .trust-strip article { border-right:0; border-bottom:1px solid rgba(255,255,255,.1); }
-      .contact-section { margin-left:18px; margin-right:18px; padding:38px 28px; grid-template-columns:minmax(0,1fr); gap:35px; }
+      .contact-section { padding:38px 28px; grid-template-columns:minmax(0,1fr); gap:35px; }
     }
 
     /* Celular: cada linha da tabela vira um bloco legível */
@@ -279,6 +305,7 @@
       .select-row label { justify-content:space-between; }
       .fs-lista { left:-1.5px; right:-1.5px; }
       .trust-strip { border-radius:18px; }
+      .trust-strip, .contact-section, .infos { width:calc(100% - 32px); }
       .contact-section { border-radius:20px; padding:30px 20px; }
       .contact-copy .cta-btn { white-space:normal; justify-content:center; text-align:center; width:100%; }
       .chip { padding:8px 13px; font-size:.92rem; }
@@ -304,6 +331,8 @@
   <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
   <symbol id="ic-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
   <symbol id="ic-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="ic-cartao" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
   <symbol id="ic-seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </svg>
@@ -313,6 +342,8 @@
     <a class="brand" href="#" id="marca" aria-label="Início">
       <img id="logo" alt="Floritec" hidden>
       <span id="nomeMarca"></span>
+      <span class="div-v" aria-hidden="true"></span>
+      <span class="tagline">Distribuidora de peças<br>para celulares</span>
     </a>
     <a id="zap" class="header-action" target="_blank" rel="noopener" hidden>
       <svg class="wa" aria-hidden="true"><use href="#wa"/></svg>
@@ -323,6 +354,12 @@
 
 <main>
   <section class="hero">
+    <div class="aparelhos" aria-hidden="true">
+      <svg class="ap ap-1" viewBox="0 0 120 240"><rect x="6" y="6" width="108" height="228" rx="18"/><rect x="16" y="22" width="88" height="186" rx="6" class="tela"/><path d="M48 14h24"/><circle cx="60" cy="221" r="6"/></svg>
+      <svg class="ap ap-2" viewBox="0 0 120 240"><rect x="6" y="6" width="108" height="228" rx="20"/><rect x="18" y="18" width="40" height="58" rx="10"/><circle cx="38" cy="36" r="8"/><circle cx="38" cy="60" r="8"/><circle cx="76" cy="30" r="3"/></svg>
+      <svg class="ap ap-3" viewBox="0 0 120 240"><rect x="6" y="6" width="108" height="228" rx="18"/><rect x="14" y="16" width="92" height="208" rx="12" class="tela"/><path d="M50 26h20"/></svg>
+      <svg class="ap ap-4" viewBox="0 0 70 130"><rect x="5" y="10" width="60" height="115" rx="8"/><rect x="24" y="3" width="22" height="8" rx="2"/><path d="M38 40 26 70h16l-10 30"/></svg>
+    </div>
     <div class="xmas" id="xmas" aria-hidden="true" hidden><div id="luzes"></div><div class="neve" id="neve"></div></div>
     <div class="hero-content">
       <span class="eyebrow" id="heroBadge"></span>
@@ -371,6 +408,7 @@
     </div>
     <div class="location-list">
       <span id="unidades" style="display:contents"></span>
+      <div class="mini" id="mini"></div>
       <div class="contact-links" id="contatos"></div>
     </div>
   </section>
@@ -457,7 +495,27 @@
      Troque se criar uma implantação nova (Implantar > Gerenciar implantações > URL do app da Web). */
   var API_DADOS = 'https://script.google.com/macros/s/AKfycbx6-jYCYcZRS92JjK8TtzQrWQ7VZ6z2_IYXICD0oQf9_VagUoZiYSechUYKRjmdx1Du/exec?p=dados';
 
+  // Logos guardados no próprio site (pasta icones/). Com TEMA_NATAL ligado, usa as versões de Natal.
+  function iconeSvg(id) { var ns = 'http://www.w3.org/2000/svg', sv = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use');
+    sv.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#' + id); sv.appendChild(u); return sv; }
+
+  function mostrarLogos(natal) {
+    var sufixo = natal ? '-natal' : '';
+    [['logo', true], ['logoRodape', false]].forEach(function (par) {
+      var img = $(par[0]);
+      img.onerror = function () { img.hidden = true; if (par[1]) $('nomeMarca').hidden = false; };
+      img.src = 'icones/logo' + sufixo + '.png'; img.hidden = false;
+    });
+    $('nomeMarca').hidden = true;
+    if (natal) {
+      Array.prototype.forEach.call(document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]'), function (l) {
+        l.href = l.getAttribute('href').replace(/(favicon|apple-touch-icon)(-\d+)?\.png$/, function (m, a, b) { return a + '-natal' + (b || '') + '.png'; });
+      });
+    }
+  }
+
   function falhaCarregar() {
+    mostrarLogos(false);
     $('t1').textContent = 'Não foi possível carregar';
     $('corpo').innerHTML = '<tr><td class="erro">Tente novamente em alguns instantes.</td></tr>';
   }
@@ -609,14 +667,7 @@
 
     // logo (ou nome, se não houver logo)
     $('nomeMarca').textContent = d.titulo;
-    if (d.logo) {
-      [['logo', true], ['logoRodape', false]].forEach(function (par) {
-        var img = $(par[0]);
-        img.onerror = function () { img.hidden = true; if (par[1]) $('nomeMarca').hidden = false; };
-        img.src = d.logo; img.hidden = false;
-      });
-      $('nomeMarca').hidden = true;
-    }
+    mostrarLogos(!!d.natal);
 
     // botões do WhatsApp (topo, chamada final e botão fixo)
     if (numeroWa) {
@@ -656,6 +707,17 @@
       a.appendChild(el('p', '', u.endereco));
       $('unidades').appendChild(a);
     });
+    (function () {
+      var mini = $('mini');
+      if (d.horarios && d.horarios.length) {
+        var a = el('article'), h = el('h3'); h.appendChild(iconeSvg('ic-relogio')); h.appendChild(el('span', '', 'Horário de funcionamento')); a.appendChild(h);
+        var dl = el('dl'); d.horarios.forEach(function (x) { dl.appendChild(el('dt', '', x.dias)); dl.appendChild(el('dd', '', x.horas)); }); a.appendChild(dl); mini.appendChild(a);
+      }
+      if (d.pagamentos && d.pagamentos.length) {
+        var b = el('article'), h2 = el('h3'); h2.appendChild(iconeSvg('ic-cartao')); h2.appendChild(el('span', '', 'Formas de pagamento')); b.appendChild(h2);
+        var ul = el('ul'); d.pagamentos.forEach(function (x) { ul.appendChild(el('li', '', x)); }); b.appendChild(ul); mini.appendChild(b);
+      }
+    })();
     function icone(id) { var ns = 'http://www.w3.org/2000/svg', sv = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use');
       sv.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#' + id); sv.appendChild(u); return sv; }
     if (d.email) {

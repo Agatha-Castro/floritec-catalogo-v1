@@ -47,7 +47,7 @@ const CONFIG = {
   LIMITE_LISTA: 25,                          // máximo de itens diferentes em uma lista (mantém a mensagem curta)
 
   // --- Visual e contato ---
-  LOGO_URL: 'https://drive.google.com/thumbnail?id=1W6bOSK0kuJX7aRh0nWDi46RJa08V1ymn&sz=w600',
+  LOGO_URL: 'https://catalogo.floritecpecas.com.br/icones/logo.png', // usado na página de controle (o site usa os arquivos da pasta icones/)
   ICONE_WHATSAPP_URL: '',                    // opcional: link de uma imagem do ícone do WhatsApp (Drive). Vazio = ícone genérico de conversa
   COR_PRIMARIA: '#2bb7ba',                   // botões de filtro e destaques
   COR_TITULO: '#56d3d1',                     // cor da segunda linha do título principal
@@ -71,6 +71,11 @@ const CONFIG = {
     { nome: 'Matriz', local: 'Campinas, São José', endereco: 'Rua Elizeu Di Bernardi, 720 — Sala 05' },
     { nome: 'Filial', local: 'Centro, Florianópolis', endereco: 'Rua Felipe Schmidt, 303 — Sala 306' }
   ],
+  HORARIOS: [                                // horário de funcionamento (aparece na seção de contato)
+    { dias: 'Segunda a sexta', horas: '9h às 18h' },
+    { dias: 'Sábado', horas: '9h às 13h' }
+  ],
+  PAGAMENTOS: ['Dinheiro', 'PIX', 'Cartão de débito e crédito'],
   EMAIL: 'floritecpecas@gmail.com',
   INSTAGRAM: 'floritecpecas',                 // só o nome de usuário, sem @
   SUBTITULO_RODAPE: 'Distribuidora de peças para celulares',
@@ -178,6 +183,8 @@ function montarDados_() {
     natal: CONFIG.TEMA_NATAL,
     estatisticas: CONFIG.ESTATISTICAS,
     unidades: CONFIG.UNIDADES,
+    horarios: CONFIG.HORARIOS,
+    pagamentos: CONFIG.PAGAMENTOS,
     email: CONFIG.EMAIL,
     instagram: CONFIG.INSTAGRAM,
     subtituloRodape: CONFIG.SUBTITULO_RODAPE,
