@@ -105,11 +105,10 @@ const CONFIG = {
     {
       titulo: 'Termo de garantia',
       linhas: [
-        'A garantia de peças e acessórios é de 90 dias, conforme a legislação vigente.',
-        'Não cobrimos peças com danos ou avarias, como: arranhões no display, vidro trincado ou quebrado, flex danificado, aro marcado ou arranhado, LCD manchado (vazamento de cristal líquido), peças com cola e peças sem o selo de garantia da empresa.',
-        'Displays sem aro: a troca só é realizada se atender aos critérios acima.',
-        'Acessórios: devem ser devolvidos nas mesmas condições em que foram entregues, na embalagem original e com os selos intactos.',
-        'Use sempre película de proteção em displays. Não aceitamos peças arranhadas.'
+        'A garantia de peças e acessórios é de *90 dias*, conforme a legislação vigente.',
+        'Não cobrimos peças com *danos* ou *avarias*, como: arranhões no display, vidro trincado ou quebrado, flex danificado, aro marcado ou arranhado, LCD manchado (vazamento de cristal líquido), peças com cola e peças sem o selo de garantia da empresa.',
+        '*Displays sem aro:* a troca só é realizada se atender aos critérios acima.',
+        'Use sempre película de proteção em displays. *Não aceitamos peças arranhadas.*'
       ]
     },
     {
