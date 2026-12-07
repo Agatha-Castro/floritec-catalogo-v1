@@ -75,7 +75,6 @@ const CONFIG = {
     { dias: 'Segunda a sexta', horas: '9h às 18h' },
     { dias: 'Sábado', horas: '9h às 13h' }
   ],
-  PAGAMENTOS: ['Dinheiro', 'PIX', 'Cartão de débito e crédito'],
   EMAIL: 'floritecpecas@gmail.com',
   INSTAGRAM: 'floritecpecas',                 // só o nome de usuário, sem @
   SUBTITULO_RODAPE: 'Distribuidora de peças para celulares',
@@ -88,6 +87,12 @@ const CONFIG = {
       titulo: 'Formas de entrega',
       linhas: [
         'Entregas por motoboy próprio, Sedex ou retirada em uma de nossas unidades.'
+      ]
+    },
+    {
+      titulo: 'Formas de pagamento',
+      linhas: [
+        'Dinheiro, PIX e cartão de débito e crédito.'
       ]
     },
     {
@@ -184,7 +189,6 @@ function montarDados_() {
     estatisticas: CONFIG.ESTATISTICAS,
     unidades: CONFIG.UNIDADES,
     horarios: CONFIG.HORARIOS,
-    pagamentos: CONFIG.PAGAMENTOS,
     email: CONFIG.EMAIL,
     instagram: CONFIG.INSTAGRAM,
     subtituloRodape: CONFIG.SUBTITULO_RODAPE,
