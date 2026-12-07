@@ -83,7 +83,7 @@ const CONFIG = {
   EMAIL: 'floritecpecas@gmail.com',
   INSTAGRAM: 'floritecpecas',                 // só o nome de usuário, sem @
   SUBTITULO_RODAPE: 'Distribuidora de peças para celulares',
-  AVISO_RODAPE: 'Preços e disponibilidade sujeitos à confirmação.',
+  AVISO_RODAPE: 'Preços e disponibilidade sujeitos a confirmação.',
   VERSAO_RODAPE: 'v.12/26',                  // este texto no rodapé é o acesso discreto à página de controle
 
   // --- Blocos de informação (podem ser editados ou removidos) ---
