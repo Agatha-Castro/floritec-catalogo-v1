@@ -77,8 +77,8 @@ const CONFIG = {
   HORARIO_TEXTO: 'Seg. a sex. das 9h às 18h · Sáb. das 9h às 13h',
   HORARIO_AVISO: 'Feriados: sujeito a confirmação.',
   UNIDADES: [
-    { nome: 'Matriz', local: 'Campinas, São José', endereco: 'Rua Elizeu Di Bernardi, 720 — Sala 05' },
-    { nome: 'Filial', local: 'Centro, Florianópolis', endereco: 'Rua Felipe Schmidt, 303 — Sala 306' }
+    { nome: 'Matriz', local: 'Campinas, São José', endereco: 'Rua Elizeu Di Bernardi, 720 — 1º Andar, Sala 05' },
+    { nome: 'Filial', local: 'Centro, Florianópolis', endereco: 'Rua Felipe Schmidt, 303 — 3º Andar, Sala 306' }
   ],
   EMAIL: 'floritecpecas@gmail.com',
   INSTAGRAM: 'floritecpecas',                 // só o nome de usuário, sem @
