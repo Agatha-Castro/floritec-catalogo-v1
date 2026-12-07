@@ -66,16 +66,18 @@
     .hero-meta { margin-top:0; color:#aac0c1; font-size:.88rem; }
 
 
-    /* Silhuetas de aparelhos no fundo do topo (decorativas, bem suaves) */
-    .aparelhos { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
-    .ap { position:absolute; fill:none; stroke:rgba(255,255,255,.10); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
-    .ap .tela { stroke:rgba(86,211,209,.16); }
-    .ap-1 { width:150px; left:4%; top:22%; transform:rotate(-14deg); }
-    .ap-2 { width:120px; left:12%; top:50%; transform:rotate(8deg); stroke:rgba(86,211,209,.14); }
-    .ap-3 { width:150px; right:5%; top:30%; transform:rotate(12deg); }
-    .ap-4 { width:62px; right:15%; top:16%; transform:rotate(-10deg); stroke:rgba(86,211,209,.16); }
-    @media (max-width:1000px) { .ap-1 { left:-3%; } .ap-2 { left:2%; } .ap-3 { right:-3%; } .ap-4 { right:6%; } }
-    @media (max-width:700px) { .ap-1 { width:96px; left:-30px; top:10%; } .ap-2 { display:none; } .ap-3 { width:96px; right:-34px; top:58%; } .ap-4 { width:40px; right:5%; top:6%; } }
+    /* Silhuetas de aparelhos no fundo do topo (decorativas, bem suaves, sem sobreposição) */
+    .aparelhos { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; --borda:max(20px, calc(50% - 570px)); }
+    .ap { position:absolute; display:block; fill:none; stroke:rgba(255,255,255,.085); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .ap .corpo { fill:rgba(255,255,255,.022); }
+    .ap .destaque { stroke:rgba(86,211,209,.17); }
+    .ap-tras  { width:104px; left:var(--borda); top:58px; transform:rotate(-9deg); }
+    .ap-frente { width:104px; right:var(--borda); top:84px; transform:rotate(8deg); }
+    .ap-bat { width:38px; left:calc(var(--borda) + 142px); top:236px; transform:rotate(12deg); }
+    @media (max-width:1200px) { .ap-bat { display:none; } }
+    @media (max-width:1000px) { .aparelhos { --borda:16px; } .ap-tras, .ap-frente { width:88px; } }
+    /* telas estreitas: o texto ocupa toda a largura, então as silhuetas ficam de fora para não passar por trás dele */
+    @media (max-width:900px)  { .aparelhos { display:none; } }
 
     /* Decoração de Natal (liga/desliga em TEMA_NATAL no Codigo.gs) */
     .xmas { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
@@ -355,10 +357,12 @@
 <main>
   <section class="hero">
     <div class="aparelhos" aria-hidden="true">
-      <svg class="ap ap-1" viewBox="0 0 120 240"><rect x="6" y="6" width="108" height="228" rx="18"/><rect x="16" y="22" width="88" height="186" rx="6" class="tela"/><path d="M48 14h24"/><circle cx="60" cy="221" r="6"/></svg>
-      <svg class="ap ap-2" viewBox="0 0 120 240"><rect x="6" y="6" width="108" height="228" rx="20"/><rect x="18" y="18" width="40" height="58" rx="10"/><circle cx="38" cy="36" r="8"/><circle cx="38" cy="60" r="8"/><circle cx="76" cy="30" r="3"/></svg>
-      <svg class="ap ap-3" viewBox="0 0 120 240"><rect x="6" y="6" width="108" height="228" rx="18"/><rect x="14" y="16" width="92" height="208" rx="12" class="tela"/><path d="M50 26h20"/></svg>
-      <svg class="ap ap-4" viewBox="0 0 70 130"><rect x="5" y="10" width="60" height="115" rx="8"/><rect x="24" y="3" width="22" height="8" rx="2"/><path d="M38 40 26 70h16l-10 30"/></svg>
+      <!-- celular de costas (proporção 9:19,5) -->
+      <svg class="ap ap-tras" viewBox="0 0 100 212"><rect class="corpo" x="3" y="3" width="94" height="206" rx="16"/><rect x="11" y="11" width="38" height="44" rx="11"/><circle class="destaque" cx="24" cy="24" r="7"/><circle class="destaque" cx="24" cy="42" r="7"/><circle cx="39" cy="24" r="2.4"/><path d="M99 52v20M99 80v12"/></svg>
+      <!-- celular de frente -->
+      <svg class="ap ap-frente" viewBox="0 0 100 212"><rect class="corpo" x="3" y="3" width="94" height="206" rx="16"/><rect class="destaque" x="9" y="9" width="82" height="194" rx="11"/><rect x="40" y="15" width="20" height="5.5" rx="2.75"/><path d="M1 56v14M1 78v22"/></svg>
+      <!-- bateria -->
+      <svg class="ap ap-bat" viewBox="0 0 40 72"><rect class="corpo" x="3" y="3" width="34" height="66" rx="5"/><path d="M12 3v-0M28 3v-0"/><path class="destaque" d="M22 22l-7 15h10l-5 13"/></svg>
     </div>
     <div class="xmas" id="xmas" aria-hidden="true" hidden><div id="luzes"></div><div class="neve" id="neve"></div></div>
     <div class="hero-content">
