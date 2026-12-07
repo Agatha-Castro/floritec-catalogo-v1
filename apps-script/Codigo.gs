@@ -65,15 +65,12 @@ const CONFIG = {
   ESTATISTICAS: [
     { valor: '90', titulo: 'Dias de garantia', texto: 'Conforme os termos do catálogo' },
     { valor: '3', titulo: 'Formas de entrega', texto: 'Motoboy, Sedex ou retirada' },
-    { valor: '2', titulo: 'Unidades na região', texto: 'São José e Florianópolis' }
+    { valor: '2', titulo: 'Unidades na região', texto: 'São José e Florianópolis' },
+    { valor: '9h–18h', titulo: 'Seg. a sexta', texto: 'Sábado: 9h às 13h' }   // horário de funcionamento
   ],
   UNIDADES: [
     { nome: 'Matriz', local: 'Campinas, São José', endereco: 'Rua Elizeu Di Bernardi, 720 — Sala 05' },
     { nome: 'Filial', local: 'Centro, Florianópolis', endereco: 'Rua Felipe Schmidt, 303 — Sala 306' }
-  ],
-  HORARIOS: [                                // horário de funcionamento (aparece na seção de contato)
-    { dias: 'Segunda a sexta', horas: '9h às 18h' },
-    { dias: 'Sábado', horas: '9h às 13h' }
   ],
   EMAIL: 'floritecpecas@gmail.com',
   INSTAGRAM: 'floritecpecas',                 // só o nome de usuário, sem @
@@ -188,7 +185,6 @@ function montarDados_() {
     natal: CONFIG.TEMA_NATAL,
     estatisticas: CONFIG.ESTATISTICAS,
     unidades: CONFIG.UNIDADES,
-    horarios: CONFIG.HORARIOS,
     email: CONFIG.EMAIL,
     instagram: CONFIG.INSTAGRAM,
     subtituloRodape: CONFIG.SUBTITULO_RODAPE,

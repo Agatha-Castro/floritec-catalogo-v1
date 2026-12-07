@@ -66,18 +66,32 @@
     .hero-meta { margin-top:0; color:#aac0c1; font-size:.88rem; }
 
 
-    /* Silhuetas de aparelhos no fundo do topo (decorativas, bem suaves, sem sobreposição) */
-    .aparelhos { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; --borda:max(20px, calc(50% - 570px)); }
-    .ap { position:absolute; display:block; fill:none; stroke:rgba(255,255,255,.085); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-    .ap .corpo { fill:rgba(255,255,255,.022); }
-    .ap .destaque { stroke:rgba(86,211,209,.17); }
-    .ap-tras  { width:104px; left:var(--borda); top:58px; transform:rotate(-9deg); }
-    .ap-frente { width:104px; right:var(--borda); top:84px; transform:rotate(8deg); }
-    .ap-bat { width:38px; left:calc(var(--borda) + 142px); top:236px; transform:rotate(12deg); }
-    @media (max-width:1200px) { .ap-bat { display:none; } }
-    @media (max-width:1000px) { .aparelhos { --borda:16px; } .ap-tras, .ap-frente { width:88px; } }
-    /* telas estreitas: o texto ocupa toda a largura, então as silhuetas ficam de fora para não passar por trás dele */
-    @media (max-width:900px)  { .aparelhos { display:none; } }
+    /* Aparelhos e baterias no fundo do topo: cores sólidas (sem transparência), então
+       quando um fica na frente do outro ele cobre o de trás por completo */
+    .aparelhos { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; --borda:max(12px, calc(50% - 604px)); }
+    .ap-grupo { position:absolute; top:34px; width:220px; height:330px; }
+    .ap-grupo.esq { left:var(--borda); }
+    .ap-grupo.dir { right:var(--borda); }
+    .ap { position:absolute; display:block; filter:drop-shadow(0 10px 14px rgba(0,0,0,.28)); }
+    .ap .corpo { fill:#1f3a3b; stroke:#2f5455; stroke-width:1.6; }
+    .ap .tela  { fill:#183031; stroke:#2b6264; stroke-width:1.4; }
+    .ap .linha { fill:none; stroke:#2f5455; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .ap .lente { fill:#152a2b; stroke:#2d7173; stroke-width:1.6; }
+    .ap .raio  { fill:none; stroke:#2d7173; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .ap .polo  { fill:#2f5455; }
+    /* esquerda */
+    .e1 { width:92px;  left:0;    top:8px;   transform:rotate(-14deg); z-index:1; }
+    .e2 { width:100px; left:74px; top:58px;  transform:rotate(7deg);   z-index:2; }
+    .e3 { width:40px;  left:22px; top:236px; transform:rotate(-22deg); z-index:3; }
+    .e4 { width:54px;  left:150px; top:214px; transform:rotate(16deg); z-index:3; }
+    /* direita */
+    .d1 { width:100px; right:6px;  top:20px;  transform:rotate(12deg);  z-index:2; }
+    .d2 { width:88px;  right:92px; top:96px;  transform:rotate(-8deg);  z-index:1; }
+    .d3 { width:42px;  right:0;    top:240px; transform:rotate(18deg);  z-index:3; }
+    .d4 { width:50px;  right:104px; top:256px; transform:rotate(-12deg); z-index:3; }
+    @media (max-width:1180px) { .ap-grupo { transform:scale(.82); } .ap-grupo.esq { transform-origin:left top; } .ap-grupo.dir { transform-origin:right top; } }
+    /* telas estreitas: o texto ocupa toda a largura, então os aparelhos ficam de fora */
+    @media (max-width:980px) { .aparelhos { display:none; } }
 
     /* Decoração de Natal (liga/desliga em TEMA_NATAL no Codigo.gs) */
     .xmas { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
@@ -160,10 +174,10 @@
 
     
     /* Faixa escura */
-    .trust-strip { width:calc(100% - 48px); max-width:1132px; margin:0 auto 38px; box-sizing:border-box; background:var(--ink); border-radius:24px; color:#fff; padding:28px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-    .trust-strip article { display:flex; align-items:center; gap:15px; padding:12px 20px; border-right:1px solid rgba(255,255,255,.1); }
+    .trust-strip { width:calc(100% - 48px); max-width:1132px; margin:0 auto 38px; box-sizing:border-box; background:var(--ink); border-radius:24px; color:#fff; padding:28px; display:grid; grid-auto-flow:column; grid-auto-columns:auto; gap:6px; }
+    .trust-strip article { display:flex; align-items:center; gap:13px; padding:12px 18px; min-width:0; border-right:1px solid rgba(255,255,255,.1); }
     .trust-strip article:last-child { border:0; }
-    .trust-strip .n { font:800 2.2rem Manrope,sans-serif; color:#5dd1d0; min-width:48px; }
+    .trust-strip .n { font:800 2.1rem Manrope,sans-serif; color:#5dd1d0; min-width:44px; white-space:nowrap; letter-spacing:-.03em; flex-shrink:0; }
     .trust-strip strong { display:block; }
     .trust-strip p { margin:2px 0 0; color:#aebbbc; font-size:.84rem; }
 
@@ -258,8 +272,12 @@
     #toast { position:fixed; left:50%; bottom:92px; transform:translate(-50%,16px); background:#253334; color:#fff; padding:11px 18px; border-radius:12px; opacity:0; transition:.2s; pointer-events:none; z-index:70; max-width:calc(100% - 32px); text-align:center; font-size:.92rem; }
     #toast.on { opacity:1; transform:translate(-50%,0); }
 
+    @media (max-width:1160px) and (min-width:851px) {
+      .trust-strip { grid-auto-flow:row; grid-template-columns:1fr 1fr; }
+      .trust-strip article:nth-child(2n) { border-right:0; }
+    }
     @media (max-width:850px) {
-      .trust-strip { grid-template-columns:1fr; }
+      .trust-strip { grid-auto-flow:row; grid-template-columns:1fr; }
       .trust-strip article { border-right:0; border-bottom:1px solid rgba(255,255,255,.1); }
       .contact-section { padding:38px 28px; grid-template-columns:minmax(0,1fr); gap:35px; }
     }
@@ -346,12 +364,8 @@
 <main>
   <section class="hero">
     <div class="aparelhos" aria-hidden="true">
-      <!-- celular de costas (proporção 9:19,5) -->
-      <svg class="ap ap-tras" viewBox="0 0 100 212"><rect class="corpo" x="3" y="3" width="94" height="206" rx="16"/><rect x="11" y="11" width="38" height="44" rx="11"/><circle class="destaque" cx="24" cy="24" r="7"/><circle class="destaque" cx="24" cy="42" r="7"/><circle cx="39" cy="24" r="2.4"/><path d="M99 52v20M99 80v12"/></svg>
-      <!-- celular de frente -->
-      <svg class="ap ap-frente" viewBox="0 0 100 212"><rect class="corpo" x="3" y="3" width="94" height="206" rx="16"/><rect class="destaque" x="9" y="9" width="82" height="194" rx="11"/><rect x="40" y="15" width="20" height="5.5" rx="2.75"/><path d="M1 56v14M1 78v22"/></svg>
-      <!-- bateria -->
-      <svg class="ap ap-bat" viewBox="0 0 40 72"><rect class="corpo" x="3" y="3" width="34" height="66" rx="5"/><path d="M12 3v-0M28 3v-0"/><path class="destaque" d="M22 22l-7 15h10l-5 13"/></svg>
+      <div class="ap-grupo esq"><svg class="ap e1" viewBox="0 0 100 212"><rect class="corpo" x="3" y="3" width="94" height="206" rx="16"/><rect class="tela" x="11" y="11" width="38" height="44" rx="11"/><circle class="lente" cx="24" cy="24" r="7"/><circle class="lente" cx="24" cy="42" r="7"/><circle class="polo" cx="39" cy="24" r="2.4"/><path class="linha" d="M99 52v20M99 80v12"/></svg><svg class="ap e2" viewBox="0 0 100 212"><rect class="corpo" x="3" y="3" width="94" height="206" rx="16"/><rect class="tela" x="9" y="9" width="82" height="194" rx="11"/><rect class="polo" x="40" y="15" width="20" height="5.5" rx="2.75"/><path class="linha" d="M1 56v14M1 78v22"/></svg><svg class="ap e3" viewBox="0 0 40 74"><rect class="polo" x="14" y="1" width="12" height="6" rx="1.5"/><rect class="corpo" x="3" y="6" width="34" height="66" rx="5"/><path class="raio" d="M22 24l-7 15h10l-5 13"/></svg><svg class="ap e4" viewBox="0 0 54 86"><rect class="corpo" x="3" y="3" width="48" height="80" rx="4"/><rect class="tela" x="10" y="10" width="34" height="22" rx="2"/><path class="linha" d="M10 44h34M10 54h22"/><rect class="polo" x="16" y="70" width="22" height="6" rx="1.5"/></svg></div>
+      <div class="ap-grupo dir"><svg class="ap d2" viewBox="0 0 100 212"><rect class="corpo" x="3" y="3" width="94" height="206" rx="16"/><rect class="tela" x="11" y="11" width="38" height="44" rx="11"/><circle class="lente" cx="24" cy="24" r="7"/><circle class="lente" cx="24" cy="42" r="7"/><circle class="polo" cx="39" cy="24" r="2.4"/><path class="linha" d="M99 52v20M99 80v12"/></svg><svg class="ap d1" viewBox="0 0 100 212"><rect class="corpo" x="3" y="3" width="94" height="206" rx="16"/><rect class="tela" x="9" y="9" width="82" height="194" rx="11"/><rect class="polo" x="40" y="15" width="20" height="5.5" rx="2.75"/><path class="linha" d="M1 56v14M1 78v22"/></svg><svg class="ap d3" viewBox="0 0 40 74"><rect class="polo" x="14" y="1" width="12" height="6" rx="1.5"/><rect class="corpo" x="3" y="6" width="34" height="66" rx="5"/><path class="raio" d="M22 24l-7 15h10l-5 13"/></svg><svg class="ap d4" viewBox="0 0 54 86"><rect class="corpo" x="3" y="3" width="48" height="80" rx="4"/><rect class="tela" x="10" y="10" width="34" height="22" rx="2"/><path class="linha" d="M10 44h34M10 54h22"/><rect class="polo" x="16" y="70" width="22" height="6" rx="1.5"/></svg></div>
     </div>
     <div class="xmas" id="xmas" aria-hidden="true" hidden><div id="luzes"></div><div class="neve" id="neve"></div></div>
     <div class="hero-content">
@@ -699,14 +713,6 @@
       a.appendChild(el('p', '', u.endereco));
       $('unidades').appendChild(a);
     });
-    // horário de funcionamento: cartão igual aos dos endereços
-    if (d.horarios && d.horarios.length) {
-      var hr = el('article');
-      hr.appendChild(el('span', '', 'Horário de funcionamento'));
-      hr.appendChild(el('strong', '', d.horarios[0].dias + ': ' + d.horarios[0].horas));
-      d.horarios.slice(1).forEach(function (x) { hr.appendChild(el('p', '', x.dias + ': ' + x.horas)); });
-      $('unidades').appendChild(hr);
-    }
     function icone(id) { var ns = 'http://www.w3.org/2000/svg', sv = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use');
       sv.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#' + id); sv.appendChild(u); return sv; }
     if (d.email) {
