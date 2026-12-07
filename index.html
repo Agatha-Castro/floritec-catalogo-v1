@@ -227,6 +227,7 @@
     details { background:#fff; border:1px solid var(--line); border-radius:14px; padding:0 18px; }
     summary { cursor:pointer; padding:15px 0; font-weight:700; }
     details p { margin:0 0 10px; font-size:.92rem; color:#4a5657; }
+    details p strong { color:var(--ink); }
     details[open] summary { border-bottom:1px solid var(--line); margin-bottom:12px; }
 
     /* Rodapé */
@@ -532,6 +533,17 @@
   var API_DADOS = 'https://script.google.com/macros/s/AKfycbx6-jYCYcZRS92JjK8TtzQrWQ7VZ6z2_IYXICD0oQf9_VagUoZiYSechUYKRjmdx1Du/exec?p=dados';
 
   // Logos guardados no próprio site (pasta icones/). Com TEMA_NATAL ligado, usa as versões de Natal.
+  // Texto do CONFIG com *trechos em negrito* (como no WhatsApp). Só o negrito é reconhecido;
+  // o resto continua como texto puro, então nada do CONFIG altera a página por acidente.
+  function comNegrito(alvo, texto) {
+    alvo.textContent = '';
+    String(texto).split(/\*([^*\n]+)\*/).forEach(function (parte, i) {
+      if (!parte) return;
+      alvo.appendChild(i % 2 ? el('strong', '', parte) : document.createTextNode(parte));
+    });
+    return alvo;
+  }
+
   function iconeSvg(id) { var ns = 'http://www.w3.org/2000/svg', sv = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use');
     sv.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#' + id); sv.appendChild(u); return sv; }
 
@@ -723,7 +735,7 @@
     $('heroBadge').textContent = d.heroBadge || '';
     $('t1').textContent = d.heroTitulo1 || d.titulo;
     $('t2').textContent = d.heroTitulo2 || '';
-    $('heroTexto').textContent = d.heroTexto || '';
+    comNegrito($('heroTexto'), d.heroTexto || '');
     $('meta').textContent = d.textoAtualizacao || '';
     if (d.natal) natal();
     atualizarHorario();
@@ -758,13 +770,13 @@
     (d.informacoes || []).forEach(function (bloco) {
       var det = el('details');
       det.appendChild(el('summary', '', bloco.titulo));
-      (bloco.linhas || []).forEach(function (t) { det.appendChild(el('p', '', t)); });
+      (bloco.linhas || []).forEach(function (t) { det.appendChild(comNegrito(el('p'), t)); });
       $('infos').appendChild(det);
     });
 
     // rodapé e acesso discreto à página de controle
     $('subRodape').textContent = d.subtituloRodape || '';
-    $('avisoRodape').textContent = d.avisoRodape || '';
+    comNegrito($('avisoRodape'), d.avisoRodape || '');
     $('adm').textContent = d.versao || '';
     if (d.urlAdmin) $('adm').href = d.urlAdmin; else $('adm').addEventListener('click', function (e) { e.preventDefault(); });
 

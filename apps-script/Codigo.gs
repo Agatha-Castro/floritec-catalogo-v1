@@ -87,6 +87,8 @@ const CONFIG = {
   VERSAO_RODAPE: 'v.12/26',                  // este texto no rodapé é o acesso discreto à página de controle
 
   // --- Blocos de informação (podem ser editados ou removidos) ---
+  // Para destacar um trecho em negrito, coloque entre asteriscos: 'A garantia é de *90 dias*.'
+  // (vale também para HERO_TEXTO e AVISO_RODAPE)
   INFORMACOES: [
     {
       titulo: 'Formas de entrega',
