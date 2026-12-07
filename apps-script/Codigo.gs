@@ -65,9 +65,17 @@ const CONFIG = {
   ESTATISTICAS: [
     { valor: '90', titulo: 'Dias de garantia', texto: 'Conforme os termos do catálogo' },
     { valor: '3', titulo: 'Formas de entrega', texto: 'Motoboy, Sedex ou retirada' },
-    { valor: '2', titulo: 'Unidades na região', texto: 'São José e Florianópolis' },
-    { valor: '9h–18h', titulo: 'Seg. a sexta', texto: 'Sábado: 9h às 13h' }   // horário de funcionamento
+    { valor: '2', titulo: 'Unidades na região', texto: 'São José e Florianópolis' }
   ],
+
+  // --- Horário de funcionamento (indicador "Aberto agora" no topo e linha no contato) ---
+  // dias: 0 = domingo, 1 = segunda ... 6 = sábado. Horários de Brasília.
+  HORARIOS: [
+    { dias: [1, 2, 3, 4, 5], abre: '09:00', fecha: '18:00' },
+    { dias: [6],             abre: '09:00', fecha: '13:00' }
+  ],
+  HORARIO_TEXTO: 'Seg. a sex. das 9h às 18h · Sáb. das 9h às 13h',
+  HORARIO_AVISO: 'Feriados: sujeito a confirmação.',
   UNIDADES: [
     { nome: 'Matriz', local: 'Campinas, São José', endereco: 'Rua Elizeu Di Bernardi, 720 — Sala 05' },
     { nome: 'Filial', local: 'Centro, Florianópolis', endereco: 'Rua Felipe Schmidt, 303 — Sala 306' }
@@ -184,6 +192,9 @@ function montarDados_() {
     heroTexto: CONFIG.HERO_TEXTO,
     natal: CONFIG.TEMA_NATAL,
     estatisticas: CONFIG.ESTATISTICAS,
+    horarios: CONFIG.HORARIOS,
+    horarioTexto: CONFIG.HORARIO_TEXTO,
+    horarioAviso: CONFIG.HORARIO_AVISO,
     unidades: CONFIG.UNIDADES,
     email: CONFIG.EMAIL,
     instagram: CONFIG.INSTAGRAM,

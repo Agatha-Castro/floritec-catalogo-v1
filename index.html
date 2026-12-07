@@ -47,6 +47,31 @@
     .header-action, .contact-copy .cta-btn { display:inline-flex; align-items:center; gap:10px; background:var(--ink); color:#fff; border-radius:999px; padding:12px 20px; font-weight:700; transition:.2s; white-space:nowrap; }
     .header-action:hover, .contact-copy .cta-btn:hover { background:var(--teal-dark); transform:translateY(-1px); }
 
+
+    /* Horário: indicador "Aberto agora / Fechado" */
+    .status { position:relative; display:inline-flex; }
+    .status-btn { display:inline-flex; align-items:center; gap:8px; border:1.5px solid #9fe0e0; background:#fff; color:var(--ink); border-radius:999px; padding:9px 14px; font:inherit; font-size:.84rem; font-weight:700; cursor:pointer; white-space:nowrap; box-shadow:0 0 0 3px rgba(43,183,186,.04), 0 0 10px rgba(43,183,186,.11); }
+    .status-btn small { font-size:.82rem; font-weight:500; color:var(--muted); }
+    .status .ponto { width:9px; height:9px; border-radius:50%; background:#9aa5a6; flex-shrink:0; }
+    .status.aberto .ponto { background:#22b45e; box-shadow:0 0 0 3px rgba(34,180,94,.18); }
+    .status.fechado .ponto { background:#e0453a; box-shadow:0 0 0 3px rgba(224,69,58,.16); }
+    .status-pop { position:absolute; right:0; top:calc(100% + 10px); z-index:35; width:max-content; max-width:min(320px, calc(100vw - 32px)); background:#fff; color:var(--ink); border:1.5px solid #9fe0e0; border-radius:14px; padding:12px 14px; font-size:.86rem; line-height:1.5; text-align:left;
+      box-shadow:0 0 0 3px rgba(43,183,186,.05), 0 18px 40px rgba(23,44,45,.14); opacity:0; visibility:hidden; transform:translateY(-6px); transition:opacity .16s, transform .16s, visibility 0s .16s; }
+    .status-pop strong { display:block; margin-bottom:2px; }
+    .status-pop span { display:block; color:var(--muted); font-size:.8rem; margin-top:4px; }
+    .status.mostrar .status-pop { opacity:1; visibility:visible; transform:none; transition:opacity .16s, transform .16s; }
+    @media (hover:hover) { .status:hover .status-pop { opacity:1; visibility:visible; transform:none; transition:opacity .16s, transform .16s; } }
+    .header-dir { display:flex; align-items:center; gap:12px; }
+    .status-hero { display:none; margin-top:14px; flex-direction:column; align-items:center; gap:8px; }
+    .status-hero .status-btn { cursor:default; }
+    .status-sub { color:#aac0c1; font-size:.8rem; line-height:1.4; }
+    .status-hero .status-btn { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.22); color:#fff; box-shadow:none; }
+    .status-hero .status-btn small { color:#b9cccd; }
+    @media (max-width:760px) { .header-dir .status { display:none; } .status-hero.tem { display:inline-flex; } }
+    .horario-linha { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:-12px 0 26px; color:#3f5354; font-size:.95rem; }
+    .horario-linha .status-btn { cursor:default; padding:6px 12px; font-size:.8rem; box-shadow:none; }
+    .horario-linha .aviso-h { flex-basis:100%; color:#6d8384; font-size:.82rem; }
+
     /* Bloco principal */
     .hero { position:relative; overflow:hidden; color:#fff; text-align:center; background:linear-gradient(135deg, var(--escura) 0%, #223b3c 55%, var(--escura) 100%); }
     @supports (color: color-mix(in srgb, red, blue)) { .hero { background:linear-gradient(135deg, var(--escura) 0%, color-mix(in srgb, var(--escura) 82%, #fff) 55%, var(--escura) 100%); } }
@@ -354,10 +379,13 @@
       <span class="div-v" aria-hidden="true"></span>
       <span class="tagline">Distribuidora de peças<br>para celulares</span>
     </a>
+    <div class="header-dir">
+    <div class="status" id="statusTopo" hidden></div>
     <a id="zap" class="header-action" target="_blank" rel="noopener" hidden>
       <svg class="wa" aria-hidden="true"><use href="#wa"/></svg>
       <span id="zapTexto"></span>
     </a>
+    </div>
   </div>
 </header>
 
@@ -373,6 +401,7 @@
       <h1><span id="t1">Carregando…</span><br><span class="t2" id="t2"></span></h1>
       <p class="texto" id="heroTexto"></p>
       <div class="hero-meta" id="meta"></div>
+      <div class="status status-hero" id="statusHero"></div>
     </div>
   </section>
 
@@ -408,6 +437,7 @@
       <span class="kicker">ATENDIMENTO FLORITEC</span>
       <h2>Achou a peça?<br>Agora é só chamar.</h2>
       <p>Envie o item pelo WhatsApp e confirme disponibilidade, entrega e condições com nossa equipe.</p>
+      <div class="horario-linha" id="horarioLinha" hidden></div>
       <a id="zap2" class="cta-btn" target="_blank" rel="noopener" hidden>
         <svg class="wa" aria-hidden="true"><use href="#wa"/></svg>
         <span>Solicitar orçamento no WhatsApp</span>
@@ -696,6 +726,7 @@
     $('heroTexto').textContent = d.heroTexto || '';
     $('meta').textContent = d.textoAtualizacao || '';
     if (d.natal) natal();
+    atualizarHorario();
 
     // números
     (d.estatisticas || []).forEach(function (s) {
@@ -757,6 +788,61 @@
     montar();
   }
 
+
+
+  /* ---------- Horário de funcionamento ---------- */
+  var DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  function hm(t) { var p = String(t).split(':'); return (+p[0]) * 60 + (+p[1] || 0); }
+  function hora(t) { var p = String(t).split(':'); return (+p[0]) + 'h' + (p[1] && p[1] !== '00' ? p[1] : ''); }
+  function agoraBrasilia() {
+    var f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    var o = {}; f.forEach(function (x) { o[x.type] = x.value; });
+    return { dia: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday), min: (+o.hour % 24) * 60 + (+o.minute) };
+  }
+  function turnosDo(dia) { return (d.horarios || []).filter(function (h) { return (h.dias || []).indexOf(dia) !== -1; }); }
+  function situacao() {
+    var a = agoraBrasilia();
+    var hoje = turnosDo(a.dia);
+    for (var i = 0; i < hoje.length; i++) {
+      if (a.min >= hm(hoje[i].abre) && a.min < hm(hoje[i].fecha)) return { aberto: true, texto: 'Aberto agora', extra: 'até ' + hora(hoje[i].fecha) };
+    }
+    for (var k = 0; k < 8; k++) {
+      var dia = (a.dia + k) % 7, ts = turnosDo(dia).slice().sort(function (x, y) { return hm(x.abre) - hm(y.abre); });
+      for (var j = 0; j < ts.length; j++) {
+        if (k === 0 && hm(ts[j].abre) <= a.min) continue;
+        var quando = k === 0 ? 'hoje' : k === 1 ? 'amanhã' : DIAS[dia];
+        return { aberto: false, texto: 'Fechado', extra: 'abre ' + quando + ' às ' + hora(ts[j].abre) };
+      }
+    }
+    return { aberto: false, texto: 'Fechado', extra: '' };
+  }
+  function montarStatus(box, interativo) {
+    box.innerHTML = '';
+    var s = situacao();
+    box.classList.toggle('aberto', s.aberto); box.classList.toggle('fechado', !s.aberto);
+    var b = el(interativo ? 'button' : 'span', 'status-btn'); if (interativo) { b.type = 'button'; b.setAttribute('aria-expanded', 'false'); }
+    b.appendChild(el('span', 'ponto')); b.appendChild(el('span', '', s.texto)); if (s.extra) b.appendChild(el('small', '', '· ' + s.extra));
+    box.appendChild(b);
+    if (interativo) {
+      var pop = el('div', 'status-pop'); pop.setAttribute('role', 'tooltip');
+      pop.appendChild(el('strong', '', 'Horário de funcionamento'));
+      pop.appendChild(document.createTextNode(d.horarioTexto || ''));
+      if (d.horarioAviso) pop.appendChild(el('span', '', d.horarioAviso));
+      box.appendChild(pop);
+      b.addEventListener('click', function (e) { e.stopPropagation(); var on = !box.classList.contains('mostrar'); box.classList.toggle('mostrar', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+    }
+  }
+  function atualizarHorario() {
+    if (!d || !d.horarios || !d.horarios.length) return;
+    montarStatus($('statusTopo'), true); $('statusTopo').hidden = false;
+    var sh = $('statusHero'); montarStatus(sh, false); var sub = el('span', 'status-sub', d.horarioTexto || ''); if (d.horarioAviso) { sub.appendChild(document.createElement('br')); sub.appendChild(document.createTextNode(d.horarioAviso)); } sh.appendChild(sub); sh.classList.add('tem');
+    var linha = $('horarioLinha'); linha.innerHTML = ''; var st = el('span', 'status'); montarStatus(st, false); linha.appendChild(st);
+    linha.appendChild(el('span', '', d.horarioTexto || ''));
+    if (d.horarioAviso) linha.appendChild(el('span', 'aviso-h', d.horarioAviso));
+    linha.hidden = false;
+  }
+  document.addEventListener('click', function () { ['statusTopo'].forEach(function (id) { var x = $(id); if (x) x.classList.remove('mostrar'); }); });
+  setInterval(atualizarHorario, 60000);
 
   /* ---------- Decoração de Natal ---------- */
   var natalLigado = false;
