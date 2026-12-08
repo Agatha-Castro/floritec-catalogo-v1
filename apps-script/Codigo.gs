@@ -9,7 +9,7 @@
  *   - URL sem nada .......... leva o visitante para o site (URL_SITE)
  *
  * Colunas sugeridas na aba "Dados" (linha 1 = títulos):
- *   Marca | Tipo | Modelo | Preço | Ativo | Código
+ *   Marca | Tipo | Modelo | Qualidade | Detalhes | Preço | Ativo | Código
  * A coluna "Código" (SKU do Bling, por exemplo) só aparece na página de controle;
  * ela serve para uma futura automação casar cada linha com o produto do Bling.
  *
@@ -27,23 +27,25 @@ const CONFIG = {
 
   // Colunas da tabela, na ordem. SÓ estas saem para o público.
   // Colunas vazias em todas as linhas (ex.: Preço) ficam escondidas na página pública.
-  COLUNAS_PUBLICAS: ['Tipo', 'Marca', 'Modelo', 'Preço'],
+  COLUNAS_PUBLICAS: ['Tipo', 'Marca', 'Modelo', 'Qualidade', 'Detalhes', 'Preço'],
   COLUNA_PILULAS: 'Marca',                   // vira os botões arredondados (Todas, Apple, Asus...)
-  COLUNAS_FILTRO: ['Tipo'],                  // viram menus de seleção ao lado
+  COLUNAS_FILTRO: ['Tipo', 'Qualidade'],     // viram menus de seleção ao lado
   ROTULOS_FILTRO: {                          // texto dos menus (opcional)
     'Marca': { rotulo: 'Marca', todos: 'Todas' },
-    'Tipo': { rotulo: 'Tipo de peça', todos: 'Todos os tipos' }
+    'Tipo': { rotulo: 'Tipo de peça', todos: 'Todos os tipos' },
+    'Qualidade': { rotulo: 'Qualidade', todos: 'Todas' }
   },
   COLUNA_CHAVE: 'Modelo',                    // nome do item (usada na ordenação A–Z e na conferência de edição)
+  COLUNA_DETALHE: 'Detalhes',                // aparece em letra menor, embaixo do modelo (ex.: C/A, 120HZ)
   COLUNA_PRECO: 'Preço',
   COLUNA_ATIVO: 'Ativo',                     // linhas com "não" ficam ocultas ('' para desativar)
   // Página de controle: colunas exibidas (na ordem) e quais podem ser alteradas
-  COLUNAS_ADMIN: ['Tipo', 'Marca', 'Modelo', 'Preço', 'Código', 'Ativo'],
-  COLUNAS_EDITAVEIS: ['Marca', 'Tipo', 'Modelo', 'Preço', 'Código', 'Ativo'],
+  COLUNAS_ADMIN: ['Tipo', 'Marca', 'Modelo', 'Qualidade', 'Detalhes', 'Preço', 'Código', 'Ativo'],
+  COLUNAS_EDITAVEIS: ['Marca', 'Tipo', 'Modelo', 'Qualidade', 'Detalhes', 'Preço', 'Código', 'Ativo'],
   CACHE_SEGUNDOS: 600,                       // 10 minutos (o texto "a cada X minutos" da página acompanha este valor)
 
   // --- Lista de orçamento (mensagem do WhatsApp) ---
-  COLUNAS_NOME: ['Marca', 'Tipo', 'Modelo'], // colunas que formam o nome da peça na mensagem (ex.: "Samsung Tela A54 ZL C/A")
+  COLUNAS_NOME: ['Marca', 'Tipo', 'Modelo', 'Qualidade', 'Detalhes'], // nome da peça na mensagem (ex.: "Samsung Tela A54 ZL C/A")
   LIMITE_LISTA: 25,                          // máximo de itens diferentes em uma lista (mantém a mensagem curta)
 
   // --- Visual e contato ---
@@ -220,7 +222,8 @@ function camposDados_(colunas) {
     rotulos: CONFIG.ROTULOS_FILTRO,
     colunaPreco: CONFIG.COLUNA_PRECO,
     colunaChave: CONFIG.COLUNA_CHAVE,
-    colunaAtivo: CONFIG.COLUNA_ATIVO
+    colunaAtivo: CONFIG.COLUNA_ATIVO,
+    colunaDetalhe: CONFIG.COLUNA_DETALHE || ''
   };
 }
 
