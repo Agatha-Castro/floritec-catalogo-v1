@@ -62,6 +62,11 @@
     .status.mostrar .status-pop { opacity:1; visibility:visible; transform:none; transition:opacity .16s, transform .16s; }
     @media (hover:hover) { .status:hover .status-pop { opacity:1; visibility:visible; transform:none; transition:opacity .16s, transform .16s; } }
     .header-dir { display:flex; align-items:center; gap:12px; }
+    .status-hero { display:none; margin-top:14px; flex-direction:column; align-items:center; gap:8px; }
+    .status-hero .status-btn { cursor:default; background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.22); color:#fff; box-shadow:none; }
+    .status-hero .status-btn small { color:#b9cccd; }
+    .status-sub { color:#aac0c1; font-size:.8rem; line-height:1.4; }
+    @media (max-width:760px) { .header-dir .status { display:none; } .status-hero.tem { display:inline-flex; } }
     .contato-topo { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
     .status-ct .status-btn { padding:6px 12px; font-size:.8rem; box-shadow:none; }
     .status-ct .status-btn small { font-size:.8rem; }
@@ -376,6 +381,7 @@
       <span class="tagline">Distribuidora de peças<br>para celulares</span>
     </a>
     <div class="header-dir">
+    <div class="status" id="statusTopo" hidden></div>
     <a id="zap" class="header-action" target="_blank" rel="noopener" hidden>
       <svg class="wa" aria-hidden="true"><use href="#wa"/></svg>
       <span id="zapTexto"></span>
@@ -396,6 +402,7 @@
       <h1><span id="t1">Carregando…</span><br><span class="t2" id="t2"></span></h1>
       <p class="texto" id="heroTexto"></p>
       <div class="hero-meta" id="meta"></div>
+      <div class="status status-hero" id="statusHero"></div>
     </div>
   </section>
 
@@ -842,10 +849,17 @@
   }
   function atualizarHorario() {
     if (!d || !d.horarios || !d.horarios.length) return;
-    var sc = $('statusContato'), aberto = sc.classList.contains('mostrar');
-    montarStatus(sc, true); sc.hidden = false; if (aberto) sc.classList.add('mostrar');
+    ['statusTopo', 'statusContato'].forEach(function (id) {
+      var x = $(id), aberto = x.classList.contains('mostrar');
+      montarStatus(x, true); x.hidden = false; if (aberto) x.classList.add('mostrar');
+    });
+    // celular: o topo não tem espaço, então o indicador e o horário completo ficam no bloco principal
+    var sh = $('statusHero'); montarStatus(sh, false);
+    var sub = el('span', 'status-sub'); linhasHorario(sub);
+    if (d.horarioAviso) { sub.appendChild(document.createElement('br')); sub.appendChild(document.createTextNode(d.horarioAviso)); }
+    sh.appendChild(sub); sh.classList.add('tem');
   }
-  document.addEventListener('click', function () { ['statusContato'].forEach(function (id) { var x = $(id); if (x) x.classList.remove('mostrar'); }); });
+  document.addEventListener('click', function () { ['statusTopo', 'statusContato'].forEach(function (id) { var x = $(id); if (x) x.classList.remove('mostrar'); }); });
   setInterval(atualizarHorario, 60000);
 
   /* ---------- Decoração de Natal ---------- */
