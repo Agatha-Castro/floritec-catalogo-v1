@@ -62,15 +62,10 @@
     .status.mostrar .status-pop { opacity:1; visibility:visible; transform:none; transition:opacity .16s, transform .16s; }
     @media (hover:hover) { .status:hover .status-pop { opacity:1; visibility:visible; transform:none; transition:opacity .16s, transform .16s; } }
     .header-dir { display:flex; align-items:center; gap:12px; }
-    .status-hero { display:none; margin-top:14px; flex-direction:column; align-items:center; gap:8px; }
-    .status-hero .status-btn { cursor:default; }
-    .status-sub { color:#aac0c1; font-size:.8rem; line-height:1.4; }
-    .status-hero .status-btn { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.22); color:#fff; box-shadow:none; }
-    .status-hero .status-btn small { color:#b9cccd; }
-    @media (max-width:760px) { .header-dir .status { display:none; } .status-hero.tem { display:inline-flex; } }
-    .horario-linha { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:-12px 0 26px; color:#3f5354; font-size:.95rem; }
-    .horario-linha .status-btn { cursor:default; padding:6px 12px; font-size:.8rem; box-shadow:none; }
-    .horario-linha .aviso-h { flex-basis:100%; color:#6d8384; font-size:.82rem; }
+    .contato-topo { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+    .status-ct .status-btn { padding:6px 12px; font-size:.8rem; box-shadow:none; }
+    .status-ct .status-btn small { font-size:.8rem; }
+    .status-ct .status-pop { right:auto; left:0; }
 
     /* Bloco principal */
     .hero { position:relative; overflow:hidden; color:#fff; text-align:center; background:linear-gradient(135deg, var(--escura) 0%, #223b3c 55%, var(--escura) 100%); }
@@ -381,7 +376,6 @@
       <span class="tagline">Distribuidora de peças<br>para celulares</span>
     </a>
     <div class="header-dir">
-    <div class="status" id="statusTopo" hidden></div>
     <a id="zap" class="header-action" target="_blank" rel="noopener" hidden>
       <svg class="wa" aria-hidden="true"><use href="#wa"/></svg>
       <span id="zapTexto"></span>
@@ -402,7 +396,6 @@
       <h1><span id="t1">Carregando…</span><br><span class="t2" id="t2"></span></h1>
       <p class="texto" id="heroTexto"></p>
       <div class="hero-meta" id="meta"></div>
-      <div class="status status-hero" id="statusHero"></div>
     </div>
   </section>
 
@@ -435,10 +428,9 @@
 
   <section class="contact-section">
     <div class="contact-copy">
-      <span class="kicker">ATENDIMENTO FLORITEC</span>
+      <div class="contato-topo"><span class="kicker">ATENDIMENTO FLORITEC</span><div class="status status-ct" id="statusContato" hidden></div></div>
       <h2>Achou a peça?<br>Agora é só chamar.</h2>
       <p>Envie o item pelo WhatsApp e confirme disponibilidade, entrega e condições com nossa equipe.</p>
-      <div class="horario-linha" id="horarioLinha" hidden></div>
       <a id="zap2" class="cta-btn" target="_blank" rel="noopener" hidden>
         <svg class="wa" aria-hidden="true"><use href="#wa"/></svg>
         <span>Solicitar orçamento no WhatsApp</span>
@@ -850,12 +842,10 @@
   }
   function atualizarHorario() {
     if (!d || !d.horarios || !d.horarios.length) return;
-    montarStatus($('statusTopo'), true); $('statusTopo').hidden = false;
-    var sh = $('statusHero'); montarStatus(sh, false); var sub = el('span', 'status-sub'); linhasHorario(sub); if (d.horarioAviso) { sub.appendChild(document.createElement('br')); sub.appendChild(document.createTextNode(d.horarioAviso)); } sh.appendChild(sub); sh.classList.add('tem');
-    var linha = $('horarioLinha'); linha.innerHTML = ''; var st = el('span', 'status'); montarStatus(st, false); linha.appendChild(st);
-    linha.hidden = false;
+    var sc = $('statusContato'), aberto = sc.classList.contains('mostrar');
+    montarStatus(sc, true); sc.hidden = false; if (aberto) sc.classList.add('mostrar');
   }
-  document.addEventListener('click', function () { ['statusTopo'].forEach(function (id) { var x = $(id); if (x) x.classList.remove('mostrar'); }); });
+  document.addEventListener('click', function () { ['statusContato'].forEach(function (id) { var x = $(id); if (x) x.classList.remove('mostrar'); }); });
   setInterval(atualizarHorario, 60000);
 
   /* ---------- Decoração de Natal ---------- */
