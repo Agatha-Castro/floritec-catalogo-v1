@@ -1,5 +1,3 @@
-> **Situação atual:** `index.html` mostra a lista de preços do Documento Google publicado (somente leitura). O catálogo com busca, filtros e lista de orçamento continua no histórico do repositório (commit `307d1b7` e anteriores) e o servidor em `apps-script/`.
-
 # Floritec — Catálogo de Peças
 
 Catálogo público de peças para celular, em **https://catalogo.floritecpecas.com.br**. O site fica no **GitHub Pages** e os dados vêm de uma **Planilha Google**, lidos por um **Google Apps Script**.
